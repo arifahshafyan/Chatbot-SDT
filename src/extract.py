@@ -9,7 +9,7 @@ import os
 from dataclasses import dataclass, field
 from typing import List
 
-from pypdf import PdfReader
+import pdfplumber
 from docx import Document as DocxDocument
 from pptx import Presentation
 import openpyxl
@@ -29,14 +29,42 @@ SUPPORTED_EXT = {".pdf", ".docx", ".pptx", ".xlsx", ".xls"}
 
 def extract_pdf(path: str, folder: str) -> List[RawDoc]:
     docs = []
-    reader = PdfReader(path)
     fname = os.path.basename(path)
-    for i, page in enumerate(reader.pages, start=1):
-        text = (page.extract_text() or "").strip()
-        if text:
-            docs.append(RawDoc(text=text, source_file=fname, source_folder=folder,
-                                location=f"hal. {i}", full_path=path))
+
+    with pdfplumber.open(path) as pdf:
+        for i, page in enumerate(pdf.pages, start=1):
+            parts = []
+
+            text = (page.extract_text() or "").strip()
+            if text:
+                parts.append(text)
+
+            # Tabel sering berisi info penting (SKS, kode MK, dosen pengampu, dst)
+            # yang kadang tidak ikut terbaca oleh extract_text() biasa.
+            tables = page.extract_tables()
+            for table in tables:
+                for row in table:
+                    cells = [str(c).strip() for c in row if c and str(c).strip()]
+                    if cells:
+                        parts.append(" | ".join(cells))
+
+            page_text = "\n".join(parts).strip()
+            if page_text:
+                docs.append(RawDoc(text=page_text, source_file=fname, source_folder=folder,
+                                    location=f"hal. {i}", full_path=path))
     return docs
+
+
+def _iter_all_tables(doc):
+    """Ambil semua tabel, termasuk yang bersarang di dalam sel tabel lain
+    (kadang tabel header RPS dibuat bersarang)."""
+    def walk(tables):
+        for t in tables:
+            yield t
+            for row in t.rows:
+                for cell in row.cells:
+                    yield from walk(cell.tables)
+    yield from walk(doc.tables)
 
 
 def extract_docx(path: str, folder: str) -> List[RawDoc]:
@@ -44,7 +72,7 @@ def extract_docx(path: str, folder: str) -> List[RawDoc]:
     doc = DocxDocument(path)
 
     parts = [p.text.strip() for p in doc.paragraphs if p.text.strip()]
-    for table in doc.tables:
+    for table in _iter_all_tables(doc):
         for row in table.rows:
             row_text = " | ".join(c.text.strip() for c in row.cells if c.text.strip())
             if row_text:

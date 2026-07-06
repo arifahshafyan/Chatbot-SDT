@@ -24,6 +24,14 @@ def embed_texts(texts: List[str]) -> List[List[float]]:
     return [item.embedding for item in resp.data]
 
 
+def _with_context(chunk: dict) -> str:
+    """Tambahkan info folder & nama file ke teks sebelum di-embed,
+    supaya query seperti 'semester 5' atau nama mata kuliah lebih match
+    dengan sumber yang benar-benar relevan."""
+    header = f"Dokumen: {chunk['source_folder']} / {chunk['source_file']}"
+    return f"{header}\n\n{chunk['text']}"
+
+
 def ensure_collection():
     existing = [c.name for c in client_qdrant.get_collections().collections]
     if COLLECTION_NAME not in existing:
@@ -42,7 +50,8 @@ def upsert_chunks(chunks: List[dict], batch_size: int = 64):
 
     for i in range(0, len(chunks), batch_size):
         batch = chunks[i:i + batch_size]
-        vectors = embed_texts([c["text"] for c in batch])
+        texts_with_context = [_with_context(c) for c in batch]
+        vectors = embed_texts(texts_with_context)
 
         points = [
             qmodels.PointStruct(
@@ -62,21 +71,33 @@ def upsert_chunks(chunks: List[dict], batch_size: int = 64):
 
 
 def search(query: str, top_k: int = TOP_K) -> List[dict]:
-    """Embed query, cari chunk paling relevan di Qdrant."""
+    """Embed query, cari chunk paling relevan di Qdrant.
+    Ambil kandidat lebih banyak dulu, lalu batasi maksimal 2 chunk per file
+    supaya hasil akhir lebih beragam antar dokumen (tidak numpuk di 1 file)."""
     query_vec = embed_texts([query])[0]
-    results = client_qdrant.query_points(
+    candidates = client_qdrant.query_points(
         collection_name=COLLECTION_NAME,
         query=query_vec,
-        limit=top_k,
+        limit=top_k * 4,  # ambil lebih banyak kandidat untuk difilter
     ).points
 
-    return [
-        {
+    results = []
+    per_file_count = {}
+    max_per_file = 2
+
+    for r in candidates:
+        fname = r.payload["source_file"]
+        if per_file_count.get(fname, 0) >= max_per_file:
+            continue
+        per_file_count[fname] = per_file_count.get(fname, 0) + 1
+        results.append({
             "text": r.payload["text"],
             "source_file": r.payload["source_file"],
             "source_folder": r.payload["source_folder"],
             "location": r.payload["location"],
             "score": r.score,
-        }
-        for r in results
-    ]
+        })
+        if len(results) >= top_k:
+            break
+
+    return results

@@ -1,5 +1,7 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
 from src.rag import answer_question
@@ -14,6 +16,8 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+app.mount("/static", StaticFiles(directory="static"), name="static")
+
 
 class AskRequest(BaseModel):
     query: str
@@ -21,6 +25,11 @@ class AskRequest(BaseModel):
 
 
 @app.get("/")
+def chat_ui():
+    return FileResponse("static/index.html")
+
+
+@app.get("/health")
 def health():
     return {"status": "ok", "message": "RAG Kurikulum Sains Data Terapan PENS aktif"}
 
