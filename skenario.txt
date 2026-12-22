@@ -1,0 +1,71 @@
+- ⁠Damnoen saduak floating market	JAUH
+- ⁠Maeklong railway market	JAUH
+
+
+
+
+kerjain 2 mnit dulu
+reward diri
+
+anti sabotasi diri > env design > taruh hp jauh2
+commit device > cerita org goal 
+bikin tugas jdi kecil 
+mental refrainment > challenge tp exicting
+reality check > konsisten, progres
+
+jangn buka hp bangun tidur > nafas minum
+jln kaki, tulis isi pikiran
+kurangi multitask
+
+
+1. dalam 1 file pertanyaan searah
+(Mencari informasi spesifik yang secara eksplisit ada di bagian/bab tertentu di satu mata kuliah)
+- BERAPA BOBOT SKS TEXT MINING?
+- BERAPA BOBOT BASIS DATA?
+- berapa proporsi jam per minggu utk mata kuliah DATA MINING?
+- berapa waktu utk tugas terstruktur per minggu pada mata kuliah neuro computing?
+- apa kriteria utk penilaian mata kuliah neuro computing dan seperti apa teknik asesmen nya?
+- mata kuliah neuro computing apa teori saja?
+- mata kuliah praktikum neuro computing apa praktikum saja?
+- berapa bobot sks praktikum neuro computing?
+- apa saja sub cpmk neuro computing?
+- apa saja cpl neuro computing?
+- tgl penyusunan neuro computing kapan?
+
+2. dalam 1 file pertanyaan balik arah
+(Mencari konteks atau penjelasan dari sebuah nilai/topik spesifik di dalam satu mata kuliah)
+- mata kuliah neuro computing apakah diajarkan algoritma kecerdasan buatan > studi kasus apa saja?
+- di matkul neuro computing apakah diajarkan bagaimana melakukan segmentasi objek?
+- kemampuan menerapkan apa saja pada mata kuliah neuro computing?
+- 21 jam itu dialokasikan untuk apa saja?
+- kbk itu apa?
+
+3. lebih dari satu file keterhubungan
+(Menggabungkan, menjumlahkan, atau melacak informasi eksplisit dari beberapa file RPS/Excel sekaligus)
+- SEMESTER 5 MATKUL APA SAJA?
+- SEMESTER 1 DAN 7 MATKUL APA SAJA?
+- mahasiswa sem 5 mengambil matkul apa saja?
+- neuro computing ada di semester berapa?
+- MATKUL TEXT MINING DI SEMESTER BERAPA?
+- MATKUL APA YG BERBEDA SEMESTERNYA DENGAN KURIKULUM BARU EXCEL?
+- berapa total jam pada semester 7?
+- berapa total KREDIT pada semester 1?
+- berapa total jam pada semester 1 & 7?
+- Total jam pada Semester 7 adalah 39 jam itu mk pilihan?
+- 30 jam teori di semester 7 itu apa saja?
+- mahasiswa belajar apa saja di matkul machine learning? (Agregasi dari praktikum dan teori)
+- saya ingin belajar neural network, matkul apa saj yg disediakan oleh prodi?
+- ibu renovita menjadi dosen pengembang rps matkul apa saja?
+
+4. lebih dari 1 file reasoning penalaran, implisit, tdk ada di dokumen
+(Membutuhkan penalaran analitis, perbandingan teks, atau deduksi makna yang tidak tertulis secara harfiah)
+- Saya bercita-cita menjadi Data analyst, mata kuliah apa saja yang relevan?
+- Mata kuliah apa saja yang khusus membahas tentang forecasting?
+- Saya ingin bisa membuat aplikasi atau web, mata kuliah apa saja yang akan mengajarkan saya hal tersebut?
+- Apa bedanya materi yang dipelajari di mata kuliah Pemrograman 1 dengan Pemrograman 2?
+- Jelaskan perbedaan fokus antara mata kuliah Statistika Dasar dan Probabilitas & Statistik Terapan.
+- Apakah ada perbedaan antara mata kuliah Kecerdasan Buatan dan Neuro Computing?
+- Kalau saya ingin mengambil mata kuliah Data Processing Workflow, pengetahuan atau mata kuliah prasyarat apa saja yang harus saya kuasai lebih dulu?
+- Mata kuliah apa saja yang mengharuskan mahasiswanya memiliki kemampuan dasar kalkulus dan aljabar linier?
+- Mata kuliah apa saja yang mewajibkan mahasiswanya untuk menggunakan bahasa pemrograman Python?
+- Di semester berapa saja dan pada mata kuliah apa mahasiswa akan diajarkan menggunakan sistem kontrol versi seperti Git?

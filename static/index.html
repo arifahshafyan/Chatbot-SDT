@@ -1,127 +1,1041 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" data-theme="dark">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Chatbot Kurikulum Sains Data Terapan - PENS</title>
+<title>Asisten Kurikulum SDT</title>
+<link rel="icon" type="image/png" href="/static/logo1_circle.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-    background: #0f1115;
-    color: #e6e6e6;
-    display: flex;
-    justify-content: center;
-    min-height: 100vh;
+  :root {
+    --bg: #0a0d12;
+    --bg-elevated: #12161d;
+    --bg-card: #161b23;
+    --border: #232933;
+    --text: #e8eaed;
+    --text-dim: #8b93a1;
+    --text-faint: #545c6a;
+    --accent: #2dd4bf;
+    --accent-soft: #2dd4bf22;
+    --accent-2: #8b7cf6;
+    --node: #2dd4bf;
+    --shadow: 0 8px 32px rgba(0,0,0,0.4);
+    --radius: 16px;
+    --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   }
-  .app {
-    width: 100%;
-    max-width: 720px;
+  html[data-theme="light"] {
+    --bg: #f0f2f5;
+    --bg-elevated: #ffffff;
+    --bg-card: #ffffff;
+    --border: #e2e5ea;
+    --text: #171a1f;
+    --text-dim: #5b6472;
+    --text-faint: #9aa2ae;
+    --accent: #0d9488;
+    --accent-soft: #0d948818;
+    --accent-2: #6d5bd0;
+    --node: #0d9488;
+    --shadow: 0 8px 32px rgba(0,0,0,0.08);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    height: 100vh;
+    overflow: hidden;
+    transition: background 0.4s ease, color 0.4s ease;
+  }
+
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+
+  /* ===== THEME TOGGLE ===== */
+  .theme-toggle {
+    position: fixed;
+    top: 56px;
+    right: 18px;
+    z-index: 100;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
     display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .theme-toggle:hover { border-color: var(--accent); transform: scale(1.05); }
+  .theme-toggle svg { width: 18px; height: 18px; stroke: var(--text-dim); }
+
+  /* ===== LOGO ===== */
+  .logo {
+    position: fixed;
+    top: 16px;
+    left: 20px;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    transition: opacity 0.3s;
+    text-decoration: none;
+  }
+  .logo:hover { opacity: 0.8; }
+  
+  /* Logo gambar */
+  .logo-img {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    object-fit: contain;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    padding: 4px;
+  }
+  
+  /* Fallback jika gambar tidak muncul: tampilkan teks */
+  .logo-img[src$=".png"] {
+    background: var(--accent);
+    color: #06231f;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Sora', sans-serif;
+    font-weight: 800;
+    font-size: 16px;
+  }
+  
+  .logo-text {
+    font-family: 'Sora', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    line-height: 1.2;
+    color: var(--text);
+  }
+  .logo-text small {
+    display: block;
+    font-weight: 400;
+    font-size: 10px;
+    color: var(--text-faint);
+    letter-spacing: 0.04em;
+    font-family: 'IBM Plex Mono', monospace;
+  }
+
+  /* ===== VIEWS ===== */
+  .view {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    opacity: 1;
+    transition: opacity 0.4s ease, transform 0.4s ease;
+  }
+  .view.hidden {
+    opacity: 0;
+    pointer-events: none;
+    transform: scale(0.97);
+  }
+
+  /* ===== WELCOME ===== */
+  #welcome {
     flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 40px;
+    position: relative;
+    width: 100%;
+    height: 100%;
+  }
+  #graph-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0.5;
+  }
+  .welcome-content {
+    position: relative;
+    z-index: 2;
+    max-width: 600px;
+    margin: 0 auto;
+    background: var(--bg-elevated);
+    padding: 48px 52px;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    backdrop-filter: blur(12px);
+    box-shadow: var(--shadow);
+  }
+  .eyebrow {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 20px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 16px;
+    border: 1px solid var(--accent-soft);
+    border-radius: 999px;
+    background: var(--accent-soft);
+  }
+  .eyebrow::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    animation: pulse-dot 2s infinite;
+  }
+  @keyframes pulse-dot {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.8); }
+  }
+  h1 {
+    font-family: 'Sora', sans-serif;
+    font-weight: 800;
+    font-size: 40px;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    margin-bottom: 14px;
+  }
+  h1 span { color: var(--accent); }
+  .welcome-sub {
+    font-size: 15px;
+    color: var(--text-dim);
+    line-height: 1.7;
+    margin-bottom: 30px;
+    max-width: 420px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 28px;
+  }
+  .feature-item {
+    background: var(--bg-card);
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 8px;
+    font-size: 11px;
+    color: var(--text-dim);
+    font-weight: 500;
+    /* tidak ada cursor pointer / hover effect agar tidak terlihat clickable */
+    cursor: default;
+    user-select: none;
+  }
+  .feature-item strong { color: var(--text); display: block; font-size: 14px; margin-bottom: 2px; }
+  .cta {
+    font-family: 'Sora', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    padding: 15px 36px;
+    border-radius: 12px;
+    border: none;
+    background: var(--accent);
+    color: #06231f;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    box-shadow: 0 8px 24px -8px var(--accent);
+  }
+  .cta:hover { transform: translateY(-2px) scale(1.01); }
+  .cta:active { transform: translateY(0); }
+  .hint {
+    margin-top: 18px;
+    font-size: 12px;
+    color: var(--text-faint);
+    font-family: 'IBM Plex Mono', monospace;
+    letter-spacing: 0.03em;
+  }
+
+  /* ===== CHAT VIEW ===== */
+  #chatView {
+    flex-direction: row;
+    width: 100%;
     height: 100vh;
   }
-  header {
-    padding: 16px 20px;
-    border-bottom: 1px solid #22252b;
-    background: #14161c;
+  .chat-main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    background: var(--bg);
   }
-  header h1 {
-    font-size: 16px;
-    margin: 0;
-    font-weight: 600;
+  .chat-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 24px;
+    border-bottom: 1px solid var(--border);
+    background: var(--bg-elevated);
+    flex-shrink: 0;
   }
-  header p {
-    margin: 4px 0 0;
-    font-size: 12px;
-    color: #8a8f98;
+  .chat-header-left { display: flex; align-items: center; gap: 12px; }
+  .back-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    border: 1px solid var(--border);
+    background: var(--bg-card);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: var(--text-dim);
+    transition: border-color 0.2s, color 0.2s;
   }
+  .back-btn:hover { border-color: var(--accent); color: var(--accent); }
+  /* Logo kecil di dalam chat header */
+  .chat-logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .chat-logo-img {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    object-fit: contain;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    padding: 3px;
+  }
+  .chat-logo-text {
+    font-family: 'Sora', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    line-height: 1.2;
+    color: var(--text);
+  }
+  .chat-logo-text small {
+    display: block;
+    font-weight: 400;
+    font-size: 10px;
+    color: var(--text-faint);
+    font-family: 'IBM Plex Mono', monospace;
+  }
+  .chat-header h2 { font-family: 'Sora', sans-serif; font-size: 15px; font-weight: 700; }
+  .chat-header p { font-size: 11px; color: var(--text-faint); font-family: 'IBM Plex Mono', monospace; margin-top: 1px; }
+
   #chat {
     flex: 1;
     overflow-y: auto;
-    padding: 20px;
+    padding: 24px 24px 12px;
     display: flex;
     flex-direction: column;
     gap: 14px;
   }
   .msg {
-    max-width: 85%;
-    padding: 10px 14px;
-    border-radius: 12px;
+    max-width: 82%;
+    padding: 12px 16px;
+    border-radius: 14px;
     font-size: 14px;
-    line-height: 1.5;
+    line-height: 1.6;
     white-space: pre-wrap;
+    animation: rise 0.25s ease;
   }
+  @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
   .msg.user {
     align-self: flex-end;
-    background: #2563eb;
-    color: white;
+    background: var(--accent);
+    color: #06231f;
     border-bottom-right-radius: 4px;
+    font-weight: 500;
   }
   .msg.bot {
     align-self: flex-start;
-    background: #1c1f26;
-    border: 1px solid #262a33;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
     border-bottom-left-radius: 4px;
   }
   .msg.bot .sources {
-    margin-top: 8px;
-    font-size: 11px;
-    color: #8a8f98;
-    border-top: 1px dashed #2a2e37;
-    padding-top: 6px;
+    margin-top: 10px;
+    font-size: 10.5px;
+    color: var(--text-faint);
+    border-top: 1px dashed var(--border);
+    padding-top: 8px;
+    font-family: 'IBM Plex Mono', monospace;
+    line-height: 1.6;
+    word-break: break-all;
   }
-  .msg.loading { color: #8a8f98; font-style: italic; }
-  form {
+  .msg.loading { color: var(--text-faint); font-style: italic; }
+  .dots span {
+    display: inline-block;
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: var(--text-faint);
+    margin-right: 3px;
+    animation: blink 1.2s infinite;
+  }
+  .dots span:nth-child(2) { animation-delay: 0.2s; }
+  .dots span:nth-child(3) { animation-delay: 0.4s; }
+  @keyframes blink { 0%, 80%, 100% { opacity: 0.2; } 40% { opacity: 1; } }
+
+  /* ===== SUGGESTION CHIPS ===== */
+  .suggest-wrap {
+    padding: 0 24px 16px;
     display: flex;
+    flex-wrap: wrap;
     gap: 8px;
-    padding: 16px 20px;
-    border-top: 1px solid #22252b;
-    background: #14161c;
+    flex-shrink: 0;
+    animation: rise 0.4s ease;
   }
-  input {
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: 1.5px solid var(--border);
+    background: var(--bg-card);
+    color: var(--text-dim);
+    font-size: 12.5px;
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    cursor: pointer;
+    transition: border-color 0.18s, background 0.18s, color 0.18s, transform 0.15s;
+    white-space: nowrap;
+  }
+  .chip:hover {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    color: var(--accent);
+    transform: translateY(-1px);
+  }
+  .chip:active { transform: translateY(0) scale(0.97); }
+  .chip-icon { font-size: 14px; line-height: 1; }
+
+  .chat-form {
+    display: flex;
+    align-items: flex-end;
+    gap: 10px;
+    padding: 14px 24px 20px;
+    border-top: 1px solid var(--border);
+    background: var(--bg-elevated);
+    flex-shrink: 0;
+  }
+  .chat-form textarea {
     flex: 1;
-    padding: 12px 14px;
-    border-radius: 10px;
-    border: 1px solid #2a2e37;
-    background: #0f1115;
-    color: #e6e6e6;
+    padding: 12px 16px;
+    border-radius: 11px;
+    border: 1px solid var(--border);
+    background: var(--bg-card);
+    color: var(--text);
     font-size: 14px;
     outline: none;
+    font-family: 'Inter', sans-serif;
+    transition: border-color 0.15s;
+    resize: none;
+    min-height: 48px;
+    max-height: 140px;
+    line-height: 1.55;
+    overflow-y: auto;
   }
-  input:focus { border-color: #2563eb; }
-  button {
-    padding: 12px 18px;
-    border-radius: 10px;
+  .chat-form textarea:focus { border-color: var(--accent); }
+  .chat-form textarea::placeholder { color: var(--text-faint); }
+  .chat-form button {
+    padding: 12px 22px;
+    border-radius: 11px;
     border: none;
-    background: #2563eb;
-    color: white;
-    font-weight: 600;
+    background: var(--accent);
+    color: #06231f;
+    font-weight: 700;
+    font-family: 'Sora', sans-serif;
     cursor: pointer;
     font-size: 14px;
+    flex-shrink: 0;
+    height: 48px;
+    transition: opacity 0.2s, transform 0.15s;
   }
-  button:disabled { background: #3a3f4a; cursor: not-allowed; }
+  .chat-form button:hover:not(:disabled) { transform: scale(1.02); }
+  .chat-form button:disabled { background: var(--text-faint); cursor: not-allowed; opacity: 0.6; }
+
+  /* === HISTORY SIDEBAR === */
+  .history-sidebar {
+    width: 280px;
+    min-width: 280px;
+    border-left: 1px solid var(--border);
+    background: var(--bg-elevated);
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    transition: width 0.3s;
+  }
+  .history-header {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border);
+    font-family: 'Sora', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    color: var(--text-dim);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .history-header span { font-size: 11px; color: var(--text-faint); font-weight: 400; }
+  .history-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .history-item {
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+    font-size: 12.5px;
+    line-height: 1.4;
+    color: var(--text-dim);
+  }
+  .history-item:hover { border-color: var(--accent); background: var(--accent-soft); }
+  .history-item .q {
+    color: var(--text);
+    font-weight: 500;
+    display: block;
+    margin-bottom: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .history-item .time {
+    font-size: 10px;
+    color: var(--text-faint);
+    font-family: 'IBM Plex Mono', monospace;
+  }
+  .history-empty {
+    text-align: center;
+    color: var(--text-faint);
+    font-size: 13px;
+    padding: 40px 10px;
+    line-height: 1.6;
+  }
+  .history-empty svg {
+    display: block;
+    margin: 0 auto 12px;
+    opacity: 0.3;
+  }
+  .clear-history {
+    background: none;
+    border: none;
+    color: var(--text-faint);
+    font-size: 11px;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+    padding: 4px 8px;
+    border-radius: 6px;
+    transition: background 0.2s, color 0.2s;
+  }
+  .clear-history:hover { background: var(--border); color: var(--text-faint); }
+
+  /* === INFO BUTTON & HEADER RIGHT === */
+  .chat-header {
+    justify-content: space-between;
+  }
+  .chat-header-right {
+    display: flex;
+    align-items: center;
+  }
+  .info-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-faint);
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 8px;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .info-btn:hover {
+    color: var(--text);
+    background: var(--bg-card);
+  }
+
+  /* === INFO VIEW (ABOUT PAGE) === */
+  #infoView {
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 20px;
+    overflow-y: auto;
+    background: var(--bg);
+  }
+  .info-container {
+    width: 100%;
+    max-width: 680px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .back-text-btn {
+    align-self: flex-start;
+    background: transparent;
+    border: none;
+    color: #3b82f6;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    padding: 0;
+    margin-bottom: 20px;
+    font-family: 'Inter', sans-serif;
+  }
+  .back-text-btn:hover { text-decoration: underline; }
+  .info-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 4px;
+  }
+  .info-title h2 {
+    font-family: 'Sora', sans-serif;
+    font-size: 24px;
+    font-weight: 700;
+  }
+  .info-subtitle {
+    color: var(--text-faint);
+    font-size: 14px;
+    margin-bottom: 16px;
+  }
+  .info-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+  }
+  .info-card h3 {
+    font-size: 15px;
+    font-weight: 600;
+    color: #60a5fa;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .info-card p, .info-card li {
+    font-size: 14px;
+    color: var(--text-dim);
+    line-height: 1.6;
+    margin-bottom: 10px;
+  }
+  .info-card p:last-child { margin-bottom: 0; }
+  .info-card ul {
+    padding-left: 20px;
+    margin: 0;
+  }
+  .info-card li { margin-bottom: 8px; }
+  .info-card li:last-child { margin-bottom: 0; }
+  .info-card strong { color: var(--text); font-weight: 600; }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 720px) {
+    .history-sidebar { display: none; }
+    .welcome-content { padding: 32px 24px; margin: 0 12px; }
+    h1 { font-size: 30px; }
+    .feature-grid { grid-template-columns: repeat(2, 1fr); }
+    .msg { max-width: 90%; }
+    .chat-header h2 { font-size: 13px; }
+    .logo-text { display: none; }
+    .logo { left: 12px; top: 12px; }
+    .logo-img { width: 36px; height: 36px; }
+  }
+  @media (max-width: 480px) {
+    .feature-grid { grid-template-columns: 1fr; }
+    .welcome-content { padding: 24px 16px; }
+    h1 { font-size: 26px; }
+    .chat-form { padding: 10px 14px 14px; flex-wrap: wrap; }
+    .chat-form input { min-width: 120px; }
+    .chat-form button { width: 100%; }
+    #chat { padding: 14px 14px 8px; }
+  }
+
+  .modal-overlay {
+    position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.7); display: none;
+    justify-content: center; align-items: center; z-index: 1000;
+  }
+  .modal-overlay.active { display: flex; }
+  .modal-box {
+    background: var(--bg-card); padding: 30px; border-radius: var(--radius);
+    width: 90%; max-width: 400px; text-align: center;
+    border: 1px solid var(--border);
+  }
+  .modal-box h2 { margin-top: 0; color: var(--text); }
+  .modal-box input {
+    width: 100%; padding: 12px; margin-bottom: 15px; border-radius: 8px;
+    border: 1px solid var(--border); background: var(--bg); color: var(--text); outline: none;
+  }
+  .modal-box button { width: 100%; padding: 12px; margin-bottom: 10px; cursor: pointer; border-radius: 8px;}
+  .btn-secondary { background: transparent; border: 1px solid var(--accent); color: var(--accent); }
+  .auth-section { display: flex; align-items: center; gap: 10px; }
+  .auth-btn-style {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    font-family: 'Inter', sans-serif;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-decoration: none;
+  }
+  .auth-btn-style:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .admin-badge-style {
+    background: var(--accent-2);
+    border: none;
+    color: white !important;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    font-family: 'Inter', sans-serif;
+    cursor: pointer;
+    transition: transform 0.2s, opacity 0.2s;
+    text-decoration: none;
+    display: none; /* hidden by default */
+  }
+  .admin-badge-style:hover {
+    transform: scale(1.05);
+    opacity: 0.9;
+  }
+
 </style>
 </head>
 <body>
-  <div class="app">
-    <header>
-      <h1>Chatbot Kurikulum Sains Data Terapan</h1>
-      <p>Program Studi Sains Data Terapan — PENS</p>
-    </header>
+
+<!-- THEME TOGGLE -->
+<button class="theme-toggle" id="themeToggle" aria-label="Ganti tema">
+  <svg id="iconMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+</button>
+
+<!-- LOGO dengan GAMBAR -->
+<div class="logo" id="logoHome">
+  <img src="/static/logo1.png" alt="Logo SDT" class="logo-img" onerror="this.style.display='none'; this.nextElementSibling?.classList.add('logo-fallback')" />
+  <div class="logo-text">
+    Asisten Kurikulum
+    <small> Sains Data Terapan · PENS</small>
+  </div>
+</div>
+
+<!-- WELCOME VIEW -->
+<div class="view" id="welcome">
+  <canvas id="graph-canvas"></canvas>
+  <div class="welcome-content">
+    <div class="eyebrow">SDT · Politeknik Elektronika Negeri Surabaya</div>
+    <h1>Tanya apa saja soal <span>kurikulum</span> kamu.</h1>
+    <p class="welcome-sub">Mata kuliah, SKS, RPS, hingga syarat proyek akhir. Semua terjawab langsung dari dokumen resmi program studi.</p>
+    <div class="feature-grid">
+      <div class="feature-item"><strong>📘 72</strong> Dokumen Kurikulum</div>
+      <div class="feature-item"><strong>📋 8</strong> Semester</div>
+      <div class="feature-item"><strong>🎯 3</strong> Jalur MBKM</div>
+      <div class="feature-item"><strong>📊</strong> RPS Lengkap</div>
+      <div class="feature-item"><strong>🧩</strong> Mata Kuliah Pilihan</div>
+      <div class="feature-item"><strong>📄</strong> Proyek Akhir</div>
+    </div>
+    <button class="cta" id="startBtn">Mulai Tanya →</button>
+    <div class="hint">⚡ Coba gratis 3 pertanyaan · Login untuk akses penuh</div>
+  </div>
+</div>
+
+<!-- INFO VIEW (ABOUT PAGE) -->
+<div class="view hidden" id="infoView">
+  <div class="info-container">
+    <button class="back-text-btn" id="infoBackBtn">← Kembali ke Chat</button>
+    
+    <div class="info-title">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+      <h2>Tentang Asisten Kurikulum</h2>
+    </div>
+    <p class="info-subtitle">Sistem chatbot cerdas untuk eksplorasi Rencana Pembelajaran Semester (RPS) PENS</p>
+
+    <div class="info-card">
+      <h3>🧊 Apa itu Asisten Kurikulum?</h3>
+      <p>Asisten Kurikulum adalah asisten AI berbasis teknologi <strong>Retrieval-Augmented Generation (RAG)</strong> yang dirancang untuk membantu mahasiswa dan dosen mengeksplorasi data kurikulum dan RPS Sains Data Terapan secara interaktif. Sistem ini membaca dan memahami puluhan dokumen resmi program studi untuk memberikan jawaban yang akurat.</p>
+    </div>
+
+    <div class="info-card">
+      <h3>📊 Data yang Digunakan</h3>
+      <ul>
+        <li>Puluhan dokumen Rencana Pembelajaran Semester (RPS) program studi</li>
+        <li>Buku Pedoman Kurikulum dan daftar SKS (Satuan Kredit Semester)</li>
+        <li>Informasi Capaian Pembelajaran Lulusan (CPL) dan Mata Kuliah (CPMK)</li>
+        <li>Detail mata kuliah pilihan, prasyarat, dan aturan Proyek Akhir</li>
+      </ul>
+    </div>
+
+    <div class="info-card">
+      <h3>⚙️ Cara Kerja Sistem</h3>
+      <ul>
+        <li><strong>Pemahaman Intent:</strong> Pertanyaan dianalisis oleh AI menggunakan model canggih untuk memahami maksud pengguna.</li>
+        <li><strong>Data Retrieval:</strong> Sistem mengekstrak potongan teks paling relevan dari dokumen RPS yang tersimpan di database vektor Qdrant.</li>
+        <li><strong>Response Generation:</strong> AI merangkum dan menghasilkan jawaban natural berdasarkan potongan dokumen resmi (konteks) yang ditemukan.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- CHAT VIEW -->
+<div class="view hidden" id="chatView">
+
+  <!-- MAIN CHAT -->
+  <div class="chat-main">
+    <div class="chat-header">
+      <div class="chat-header-left">
+        <button class="back-btn" id="backBtn" aria-label="Kembali">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        </button>
+        <!-- Logo di header chat -->
+        <div class="chat-logo">
+          <img src="/static/logo1.png" alt="Logo SDT" class="chat-logo-img"
+               onerror="this.style.display='none'" />
+          <div class="chat-logo-text">
+            Chatbot Kurikulum SDT
+            <small>Sains Data Terapan · PENS</small>
+          </div>
+        </div>
+      </div>
+      <div class="chat-header-right">
+        <div class="auth-section">
+          <span id="role-icon" style="font-size: 14px; display: none; font-weight: bold; color: var(--text-dim); margin-right: 5px;" title="Status Pengguna"></span>
+          <a href="/admin" id="admin-badge" class="admin-badge-style">
+            Dashboard
+          </a>
+          <button id="auth-btn" class="auth-btn-style" onclick="toggleAuth()">
+            Login
+          </button>
+        </div>
+        <button class="info-btn" id="infoBtn" aria-label="Informasi Sistem">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg>
+        </button>
+      </div>
+    </div>
+
     <div id="chat"></div>
-    <form id="form">
-      <input id="input" type="text" placeholder="Tanya soal kurikulum, mata kuliah, SKS, dll..." autocomplete="off" />
+
+    <!-- Suggestion chips — tampil saat tidak ada percakapan -->
+    <div class="suggest-wrap" id="suggestWrap"></div>
+
+    <form class="chat-form" id="form">
+      <textarea id="input" rows="1" placeholder="Tanya soal kurikulum, mata kuliah, SKS, dll..." autocomplete="off"></textarea>
       <button type="submit" id="sendBtn">Kirim</button>
     </form>
   </div>
 
+  <!-- HISTORY SIDEBAR -->
+  <div class="history-sidebar" id="historySidebar">
+    <div class="history-header">
+      📜 Riwayat Chat
+      <button class="clear-history" id="clearHistory">hapus semua</button>
+    </div>
+    <div class="history-list" id="historyList">
+      <div class="history-empty">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/><path d="M12 6v6l4 2"/></svg>
+        Belum ada percakapan.<br>Mulai tanya di atas!
+      </div>
+    </div>
+  </div>
+</div>
+
 <script>
+  // =====================
+  // THEME
+  // =====================
+  const html = document.documentElement;
+  const themeToggle = document.getElementById('themeToggle');
+  const iconMoon = document.getElementById('iconMoon');
+  const infoView = document.getElementById('infoView');
+  const infoBtn = document.getElementById('infoBtn');
+  const infoBackBtn = document.getElementById('infoBackBtn');
+
+  function setTheme(theme) {
+    html.setAttribute('data-theme', theme);
+    localStorage.setItem('theme', theme);
+    iconMoon.innerHTML = theme === 'dark'
+      ? '<path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>'
+      : '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>';
+  }
+  setTheme(localStorage.getItem('theme') || 'dark');
+  themeToggle.addEventListener('click', () => {
+    setTheme(html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+  });
+
+  // =====================
+  // VIEWS
+  // =====================
+  const welcome = document.getElementById('welcome');
+  const chatView = document.getElementById('chatView');
+  const logoHome = document.getElementById('logoHome');
+
+  function showChat() {
+    welcome.classList.add('hidden');
+    infoView.classList.add('hidden');
+    chatView.classList.remove('hidden');
+    document.getElementById('logoHome').style.display = 'none';
+    document.getElementById('input').focus();
+  }
+  function showWelcome() {
+    chatView.classList.add('hidden');
+    infoView.classList.add('hidden');
+    welcome.classList.remove('hidden');
+    document.getElementById('logoHome').style.display = 'flex';
+  }
+
+  document.getElementById('startBtn').addEventListener('click', showChat);
+  document.getElementById('backBtn').addEventListener('click', showWelcome);
+  logoHome.addEventListener('click', () => {
+    if (!welcome.classList.contains('hidden')) showChat();
+    else showWelcome();
+  });
+
+  infoBtn.addEventListener('click', () => {
+    chatView.classList.add('hidden');
+    welcome.classList.add('hidden');
+    infoView.classList.remove('hidden');
+  });
+
+  infoBackBtn.addEventListener('click', () => {
+    infoView.classList.add('hidden');
+    chatView.classList.remove('hidden');
+  });
+
+  // =====================
+  // GRAPH CANVAS
+  // =====================
+  const canvas = document.getElementById('graph-canvas');
+  const ctx = canvas.getContext('2d');
+
+  function resize() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  const NODE_COUNT = 300;
+  const nodes = Array.from({ length: NODE_COUNT }, () => ({
+    x: Math.random() * canvas.width,
+    y: Math.random() * canvas.height,
+    vx: (Math.random() - 0.5) * 0.3,
+    vy: (Math.random() - 0.5) * 0.3,
+    r: Math.random() * 2 + 0.8,
+  }));
+
+  function getAccent() {
+    return getComputedStyle(html).getPropertyValue('--node').trim();
+  }
+
+  function tick() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    const accent = getAccent();
+    nodes.forEach(n => {
+      n.x += n.vx; n.y += n.vy;
+      if (n.x < 0 || n.x > canvas.width) n.vx *= -1;
+      if (n.y < 0 || n.y > canvas.height) n.vy *= -1;
+    });
+    for (let i = 0; i < nodes.length; i++) {
+      for (let j = i + 1; j < nodes.length; j++) {
+        const a = nodes[i], b = nodes[j];
+        const d = Math.hypot(a.x - b.x, a.y - b.y);
+        if (d < 170) {
+          ctx.strokeStyle = accent;
+          ctx.globalAlpha = (1 - d / 170) * 0.22;
+          ctx.lineWidth = 0.8;
+          ctx.beginPath();
+          ctx.moveTo(a.x, a.y);
+          ctx.lineTo(b.x, b.y);
+          ctx.stroke();
+        }
+      }
+    }
+    ctx.globalAlpha = 0.7;
+    nodes.forEach(n => {
+      ctx.beginPath();
+      ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+      ctx.fillStyle = accent;
+      ctx.fill();
+    });
+    ctx.globalAlpha = 1;
+    requestAnimationFrame(tick);
+  }
+  tick();
+
+  // =====================
+  // CHAT LOGIC
+  // =====================
   const chat = document.getElementById('chat');
   const form = document.getElementById('form');
   const input = document.getElementById('input');
   const sendBtn = document.getElementById('sendBtn');
+  const historyList = document.getElementById('historyList');
+  const clearHistoryBtn = document.getElementById('clearHistory');
+
+  let history = JSON.parse(localStorage.getItem('chatHistory') || '[]');
+
+  function renderHistory() {
+    if (history.length === 0) {
+      historyList.innerHTML = `
+        <div class="history-empty">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/><path d="M12 6v6l4 2"/></svg>
+          Belum ada percakapan.<br>Mulai tanya di atas!
+        </div>
+      `;
+      return;
+    }
+    historyList.innerHTML = history.slice().reverse().map((item, idx) => `
+      <div class="history-item" data-index="${history.length - 1 - idx}">
+        <span class="q">${escapeHtml(item.q)}</span>
+        <span class="time">${item.time}</span>
+      </div>
+    `).join('');
+
+    historyList.querySelectorAll('.history-item').forEach(el => {
+      el.addEventListener('click', () => {
+        const idx = parseInt(el.dataset.index);
+        const item = history[idx];
+        if (item) {
+          addMessage(item.q, 'user');
+          addBotAnswer(item.a, item.sources || []);
+        }
+      });
+    });
+  }
+
+  function escapeHtml(text) {
+    const div = document.createElement('div');
+    div.textContent = text;
+    return div.innerHTML;
+  }
+
+  function addHistory(q, a, sources) {
+    history.push({
+      q,
+      a,
+      sources: sources || [],
+      time: new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })
+    });
+    if (history.length > 100) history.shift();
+    localStorage.setItem('chatHistory', JSON.stringify(history));
+    renderHistory();
+  }
 
   function addMessage(text, sender) {
     const div = document.createElement('div');
@@ -132,19 +1046,114 @@
     return div;
   }
 
-  function addBotAnswer(answer, sources) {
+  function addLoading() {
+    const div = document.createElement('div');
+    div.className = 'msg bot loading';
+    div.innerHTML = 'Mencari jawaban <span class="dots"><span></span><span></span><span></span></span>';
+    chat.appendChild(div);
+    chat.scrollTop = chat.scrollHeight;
+    return div;
+  }
+
+  function deduplicateSources(sources) {
+    // Tampilkan hanya 1 entri per file unik (ambil score tertinggi per file)
+    const seen = {};
+    for (const s of sources) {
+      const key = s.file || '?';
+      if (!seen[key] || (s.score || 0) > (seen[key].score || 0)) {
+        seen[key] = s;
+      }
+    }
+    return Object.values(seen).sort((a, b) => (b.score || 0) - (a.score || 0));
+  }
+
+  function addBotAnswer(answer, sources, timeS) {
     const div = document.createElement('div');
     div.className = 'msg bot';
     div.innerText = answer;
+    
+    // Elemen Timer
+    if (timeS) {
+      const timeEl = document.createElement('div');
+      timeEl.className = 'sources';
+      timeEl.style.marginTop = '10px';
+      timeEl.style.paddingTop = '8px';
+      timeEl.style.color = 'var(--text-dim)';
+      timeEl.innerText = `⏱️ Waktu proses: ${timeS} detik`;
+      div.appendChild(timeEl);
+    }
+
     if (sources && sources.length > 0) {
+      // Dedup: hanya tampilkan 1 sumber per file unik
+      const uniqueSources = deduplicateSources(sources);
       const src = document.createElement('div');
       src.className = 'sources';
-      src.innerText = 'Sumber: ' + sources.map(s => `${s.folder}/${s.file} (${s.location})`).join(', ');
+      if (!timeS) {
+          src.style.marginTop = '10px';
+      } else {
+          src.style.marginTop = '4px';
+          src.style.borderTop = 'none';
+          src.style.paddingTop = '0';
+      }
+      const srcText = uniqueSources.map(s => {
+        let f = s.file || '?';
+        f = f.split('\\').pop().split('/').pop();
+        return f;
+      }).join(' · ');
+      src.innerText = '📎 Sumber: ' + srcText;
       div.appendChild(src);
     }
     chat.appendChild(div);
     chat.scrollTop = chat.scrollHeight;
   }
+
+  // =====================
+  // SUGGESTION CHIPS
+  // =====================
+  const suggestWrap = document.getElementById('suggestWrap');
+
+  const SUGGESTIONS = [
+    { icon: '👨‍🏫', text: 'Siapa dosen pengampu Kecerdasan Buatan?' },
+    { icon: '📋', text: 'Apa indikator CPMK dari kelas Text Mining?' },
+    { icon: '🎓', text: 'Apa saja materi yang dibahas dalam mata kuliah MBKM?' },
+    { icon: '⚖️', text: 'Berapa bobot SKS mata kuliah Statistika Dasar?' },
+  ];
+
+  function renderChips() {
+    suggestWrap.innerHTML = '';
+    SUGGESTIONS.forEach(({ icon, text }) => {
+      const btn = document.createElement('button');
+      btn.className = 'chip';
+      btn.innerHTML = `<span class="chip-icon">${icon}</span>${text}`;
+      btn.addEventListener('click', () => {
+        // Sembunyikan semua chip setelah dipilih
+        suggestWrap.style.display = 'none';
+        // Masukkan teks ke input dan kirim
+        input.value = text;
+        form.dispatchEvent(new Event('submit', { cancelable: true, bubbles: true }));
+      });
+      suggestWrap.appendChild(btn);
+    });
+  }
+
+  // Chips hanya tampil sekali di awal — sembunyikan saat user mulai mengetik
+  renderChips();
+  input.addEventListener('input', () => {
+    // Auto-resize textarea
+    input.style.height = 'auto';
+    input.style.height = Math.min(input.scrollHeight, 140) + 'px';
+    // Sembunyikan chips begitu ada teks (tidak muncul lagi)
+    if (input.value.trim()) suggestWrap.style.display = 'none';
+  });
+  // Kirim dengan Enter (Shift+Enter untuk newline)
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      form.dispatchEvent(new Event('submit', { cancelable: true, bubbles: true }));
+    }
+  });
+
+  addBotAnswer('👋 Halo! Tanya apa saja soal kurikulum Sains Data Terapan PENS — mata kuliah, SKS, semester, proyek akhir, dan lainnya.', []);
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -153,29 +1162,183 @@
 
     addMessage(query, 'user');
     input.value = '';
+    input.style.height = 'auto'; // reset textarea ke 1 baris
+    suggestWrap.style.display = 'none'; // chips tidak muncul lagi setelah pertama kirim
     sendBtn.disabled = true;
-
-    const loadingEl = addMessage('Sedang mencari jawaban...', 'bot loading');
+    const loadingEl = addLoading();
 
     try {
-      const res = await fetch('/ask', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ query, top_k: 5 })
+      
+      const headers = { 'Content-Type': 'application/json' };
+      if(authToken) headers['Authorization'] = 'Bearer ' + authToken;
+      const res = await fetch('/ask', { method: 'POST', headers: headers,
+
+        body: JSON.stringify({ query, top_k: 15, session_id: sessionId })
       });
       const data = await res.json();
+      if(res.status === 403) {
+          loadingEl.remove();
+          showLoginModal(data.detail);
+          addBotAnswer(data.detail, []);
+          addHistory(query, data.detail, []);
+          sendBtn.disabled = false;
+          input.focus();
+          return;
+      }
+
       loadingEl.remove();
-      addBotAnswer(data.answer, data.sources);
+
+      const answer = data.answer || 'Maaf, saya belum bisa menjawab pertanyaan itu. Coba tanyakan hal lain terkait kurikulum.';
+      const sources = data.sources || [];
+      addBotAnswer(answer, sources, data.processing_time_s);
+      addHistory(query, answer, sources);
     } catch (err) {
       loadingEl.remove();
-      addMessage('Terjadi kesalahan, coba lagi.', 'bot');
+      const errMsg = 'Terjadi kesalahan menghubungi server, coba lagi nanti.';
+      addBotAnswer(errMsg, []);
+      addHistory(query, errMsg, []);
     } finally {
       sendBtn.disabled = false;
       input.focus();
     }
   });
 
-  addBotAnswer('Halo! Tanya apa saja soal kurikulum Sains Data Terapan PENS — mata kuliah, SKS, semester, proyek akhir, dll.', []);
+  clearHistoryBtn.addEventListener('click', () => {
+    if (confirm('Hapus semua riwayat chat? Halaman akan di-refresh.')) {
+      history = [];
+      localStorage.setItem('chatHistory', JSON.stringify(history));
+      // Refresh halaman agar chat area juga bersih
+      window.location.reload();
+    }
+  });
+
+  renderHistory();
+
+    let isLoginMode = true;
+    // Session ID unik per tab browser untuk melacak riwayat percakapan
+    const sessionId = crypto.randomUUID();
+    let authToken = localStorage.getItem('token') || null;
+    let userRole = localStorage.getItem('role') || null;
+
+    function initAuth() {
+        const roleIcon = document.getElementById('role-icon');
+        if(authToken) {
+            document.getElementById('auth-btn').innerHTML = 'Logout';
+            roleIcon.style.display = 'inline-block';
+            if(userRole === 'admin') {
+                document.getElementById('admin-badge').style.display = 'block';
+                roleIcon.innerText = '👽 Admin';
+            } else {
+                document.getElementById('admin-badge').style.display = 'none';
+                roleIcon.innerText = '👤 User';
+            }
+        } else {
+            document.getElementById('auth-btn').innerHTML = 'Login';
+            document.getElementById('admin-badge').style.display = 'none';
+            roleIcon.style.display = 'none';
+        }
+    }
+    
+    function toggleAuth() {
+        if(authToken) {
+            localStorage.removeItem('token');
+            localStorage.removeItem('role');
+            authToken = null; userRole = null;
+            initAuth();
+            addMessage('System', 'Berhasil logout.', 'bot');
+        } else {
+            showLoginModal('Silakan login untuk bertanya tanpa batas.');
+        }
+    }
+
+    function showLoginModal(msg='') {
+        document.getElementById('login-modal').classList.add('active');
+        document.getElementById('modal-msg').innerText = msg;
+    }
+
+    function switchAuthMode() {
+        isLoginMode = !isLoginMode;
+        document.getElementById('modal-title').innerText = isLoginMode ? 'Login' : 'Register';
+        document.getElementById('toggle-auth-mode').innerText = isLoginMode ? 'Belum punya akun? Daftar' : 'Sudah punya akun? Login';
+    }
+
+    async function submitAuth() {
+        const u = document.getElementById('username').value;
+        const p = document.getElementById('password').value;
+        if(!u || !p) return;
+        
+        const endpoint = isLoginMode ? '/login' : '/register';
+        try {
+            const res = await fetch(endpoint, {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({username: u, password: p})
+            });
+            const data = await res.json();
+      if(res.status === 403) {
+          loadingEl.remove();
+          showLoginModal(data.detail);
+          addBotAnswer(data.detail, []);
+          addHistory(query, data.detail, []);
+          sendBtn.disabled = false;
+          input.focus();
+          return;
+      }
+
+            if(res.ok) {
+                if(!isLoginMode) {
+                    alert('Registrasi berhasil! Silakan login.');
+                    switchAuthMode();
+                } else {
+                    localStorage.setItem('token', data.access_token);
+                    localStorage.setItem('role', data.role);
+                    authToken = data.access_token;
+                    userRole = data.role;
+                    document.getElementById('login-modal').classList.remove('active');
+                    initAuth();
+                    addMessage('System', 'Berhasil login sebagai ' + u, 'bot');
+                }
+            } else {
+                alert(data.detail || 'Terjadi kesalahan');
+            }
+        } catch(e) {
+            console.error(e);
+            alert('Error connecting to server. Detail: ' + e.message);
+        }
+    }
+
+    function togglePassword() {
+        const pInput = document.getElementById('password');
+        const eyeIcon = document.getElementById('eyeIcon');
+        if(pInput.type === 'password') {
+            pInput.type = 'text';
+            eyeIcon.innerHTML = '<path d="M17.94 17.94A10.07 10.07 0 0112 20c-7 0-11-8-11-8a18.45 18.45 0 015.06-5.94M9.9 4.24A9.12 9.12 0 0112 4c7 0 11 8 11 8a18.5 18.5 0 01-2.16 3.19m-6.72-1.07a3 3 0 11-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/>';
+        } else {
+            pInput.type = 'password';
+            eyeIcon.innerHTML = '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>';
+        }
+    }
+    
+    window.addEventListener('load', initAuth);
+
 </script>
+
+  <div id="login-modal" class="modal-overlay">
+    <div class="modal-box">
+      <h2 id="modal-title">Login</h2>
+      <p id="modal-msg" style="color: var(--text-dim); margin-bottom: 20px; font-size: 14px;"></p>
+      <input type="text" id="username" placeholder="Username" onkeypress="if(event.key === 'Enter') submitAuth()" />
+      <div style="position: relative; margin-bottom: 15px;">
+        <input type="password" id="password" placeholder="Password" style="margin-bottom:0;" onkeypress="if(event.key === 'Enter') submitAuth()" />
+        <span onclick="togglePassword()" style="position: absolute; right: 12px; top: 12px; cursor: pointer; color: var(--text-faint);" title="Tampilkan/Sembunyikan">
+          <svg id="eyeIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+        </span>
+      </div>
+      <button class="auth-btn-style" style="width:100%; margin-top: 10px; background:var(--accent); color:#06231f; border:none;" onclick="submitAuth()">Submit</button>
+      <button class="btn-secondary" id="toggle-auth-mode" onclick="switchAuthMode()">Belum punya akun? Daftar</button>
+      <button class="btn-secondary" style="border:none;color:var(--text-faint);" onclick="document.getElementById('login-modal').classList.remove('active')">Tutup</button>
+    </div>
+  </div>
+
 </body>
 </html>

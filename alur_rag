@@ -1,0 +1,45 @@
+digraph RAG_Pipeline {
+	bgcolor=white nodesep=0.5 rankdir=LR ranksep=0.8 splines=ortho
+	node [fontname=Arial fontsize=12 margin=0.25 shape=box style=rounded]
+	A [label="Pertanyaan User
+
+Pengguna mengajukan
+pertanyaan dalam
+bahasa alami."]
+	B [label="Embedding Query
+
+Pertanyaan diubah
+menjadi embedding
+menggunakan model
+text-embedding-3-small."]
+	C [label="Semantic Search
+
+Melakukan pencarian
+vektor pada
+Supabase."]
+	D [label="Ambil Top-N Chunk
+
+Mengambil Top-15
+chunk berdasarkan
+kemiripan."]
+	E [label="Seleksi &
+Pemrosesan
+
+Maksimal 3 chunk
+per dokumen
+digabung menjadi
+context."]
+	F [label="LLM
+
+Context +
+Pertanyaan
+
+↓
+
+Jawaban"]
+	A -> B
+	B -> C
+	C -> D
+	D -> E
+	E -> F
+}

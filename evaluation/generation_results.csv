@@ -1,0 +1,142 @@
+question,answer,expected_answer,faithfulness,answer_relevancy,answer_correctness
+Apa indikator Capaian Pembelajaran Mata Kuliah (CPMK) dari kelas Matematika 3?,"Indikator Capaian Pembelajaran Mata Kuliah (CPMK) dari kelas Matematika 3 adalah kemampuan mahasiswa untuk menunjukkan kinerja mandiri, bermutu, dan terukur dalam menganalisis permasalahan matematika menggunakan dasar-dasar logika dan optimasi.","Salah satu CPMK mata kuliah Matematika 3 adalah: CPMK-1: Mampu memahami konsep dasar permasalahan matematika dan menyelesaikannya menggunakan logika, teori graf, teori optimasi, riset operasi, kompleksitas algoritma dan matriks Hessian",4,5,3
+Apa kemampuan akhir tiap tahapan belajar (Sub-CPMK) yang diharapkan dari Praktikum Infrastruktur dan Manajemen Big Data?,"Kemampuan akhir tiap tahapan belajar (Sub-CPMK) yang diharapkan dari Praktikum Infrastruktur dan Manajemen Big Data adalah sebagai berikut:
+
+1. **Sub-CPMK-1 (Minggu ke-1)**: Mahasiswa mampu menjelaskan konsep dan memahami kebutuhan penggunaan Big Data (C2, A3).
+2. **Sub-CPMK-2 (Minggu ke-2)**: Mahasiswa mampu menentukan dan menyusun infrastruktur Big Data (C3, A3).
+3. **Sub-CPMK-9 (Minggu ke-13)**: Mahasiswa mampu mengembangkan, memelihara, menguji serta mengevaluasi infrastruktur dan Platform Big Data (C6, C5, C4, A3, P2, P3).
+4. **Topik Pengembangan (Minggu ke-14 dan Minggu ke-15)**: Rencana Topik. 
+5. **Evaluasi Tengah Semester (Minggu ke-7)**: Evaluasi kemampuan mahasiswa.
+6. **Evaluasi Akhir Semester (Minggu ke-14)**: Evaluasi kemampuan mahasiswa.","Kemampuan akhir (Sub-CPMK) yang diharapkan dari Praktikum Infrastruktur dan Manajemen Big Data di antaranya: Sub-CPMK-12 Mahasiswa mampu menggunakan dan mengoperasikan Hadoop Zookeper untuk melakukan proses managemen (Management) (C3, A3) (CPMK-3): Ketepatan menjelaskan funsi dabn manfaat dari Apache ZooKeeper. Ketepatan mengoperasikan ZooKeeper untuk melakukan management Hadoop. Ketepatakan melakukan monitoring menggunakan Apache ZooKeeper. Kriteria: Non-test Bentuk Test: Studi kasus. Implementasi studi kasus dengan menggunakan Apache Zookeper. Bentuk Pembelajaran: Praktikum Metode Pmebelajaran: Discovery learning Diskusi dalam kelompok [TM: 1X180”] Penugasan Mahasiswa: Penyelesaian studi kasus dengan menggunakan Apache Zookeper. Bentuk Pembelajaran: Praktikum Metode Pembelajaran: Discovery learning Diskusi dalam kelompok [TM: 1X180”] Penugasan Mahasiswa: Penyelesaian studi kasus dengan menggunakan Apach Zookeper. [2] 5",5,4,2
+Apa kemampuan akhir tiap tahapan belajar (Sub-CPMK) yang diharapkan dari Praktikum Analisa Statistika Terapan?,"Kemampuan akhir tiap tahapan belajar (Sub-CPMK) yang diharapkan dari Praktikum Analisa Statistika Terapan adalah sebagai berikut:
+
+1. Sub CPMK-1: Mampu menginventarisasi analisis yang dapat dilakukan pada sekumpulan data dengan argumen yang tepat.
+2. Sub CPMK-2: Mampu menganalisis outlier data multivariat berbasis studi kasus riil dengan metode yang tepat.
+3. Sub CPMK-5: Mampu menguji beberapa model klasifikasi menggunakan ANOVA satu arah dan dua arah dengan pemilihan model yang tepat.
+4. Sub CPMK-6: Mampu menganalisis data pemerintahan menggunakan metode pengelompokan dan peramalan dengan model dan visualisasi yang tepat.
+5. Sub CPMK-7: Mampu menganalisis persepsi dan preferensi data survey pasar menggunakan analisis data deskriptif, analisis faktor, dan penskalaan multidimensi dengan tepat.
+6. Sub CPMK-8: Mampu membuat model persamaan terstruktur (Structural Equation Model) berbasis studi kasus dengan analisis yang tepat.","Kemampuan akhir (Sub-CPMK) yang diharapkan dari Praktikum Analisa Statistika Terapan di antaranya: Sub CPMK-5 Mampu menguji beberapa model klasifikasi menggunakan ANOVA satu arah dan dua arah dengan pemilihan model yang tepat.: Keaktifan di lab Ketepatan waktu pengumpulan laporan Ketepatan analisis dan model Kesesuaian format laporan Ketepatan code Observasi dalam praktikum Evaluasi laporan dan code Case Study Based Learning: Demonstrasi (Dosen) Percobaan (studi kasus) menggunakan R/Jupyter Notebook [3-4, 11] 10%",5,5,3
+Apa saja materi atau bahan kajian yang dibahas dalam mata kuliah Praktikum Infrastruktur dan Manajemen Big Data?,"Materi atau bahan kajian yang dibahas dalam mata kuliah Praktikum Infrastruktur dan Manajemen Big Data meliputi:
+1. Big Data Architecture
+2. Big Data Design
+3. Big Data Platform
+4. Distributed Data Management
+5. Distributed Data Processing
+6. Stream management and processing.",Bahan kajian atau materi yang dipelajari pada Praktikum Infrastruktur dan Manajemen Big Data meliputi: Bahan Kajian: Materi Pembelajaran: Big Data Architecture. Big Data Design. Big Data Platform Distributed Data Management. Distributed Data Processing. Stream management and processing.,5,5,5
+Berapa bobot SKS dan di semester berapa mata kuliah Pemodelan Statistik Terapan diajarkan?,Mata kuliah Pemodelan Statistik Terapan memiliki bobot SKS 2 dan diajarkan pada semester 31 Agustus 2022.,Berikut adalah detail informasi mata kuliah Pemodelan Statistik Terapan: Informasi Mata Kuliah: nama_mk: Pemodelan Statistik Terapan kode_mk: SD042101 rumpun_mk: T = 2 bobot_t: P = 0 bobot_p: 2 semester: 31 Agustus 2022,4,5,3
+Apa yang diharapkan dari mahasiswa di mata kuliah Kepemimpinan?,"Dari mahasiswa di mata kuliah Kepemimpinan diharapkan mampu memahami dan mengimplementasikan konsep-konsep seperti Expectation Management, Abundance Mindset, Infinite Mindset, dan Growth Mindset. Mereka juga diharapkan mampu mereview dan menerapkan materi dengan baik dan benar melalui ceramah, diskusi, dan tanya jawab.","Dari mahasiswa di mata kuliah Kepemimpinan diharapkan mampu memahami kerangka berpikir keberlimpahan dengan Iterative Maslow Pyramid Hierarchy of Needs, memahami prinsip-prinsip proses dan totalitas untuk mencapai hasil tertentu, serta memahami kerangka berpikir tidak terbatas dalam mengupayakan tim tetap terinspirasi untuk berkontribusi.",4,5,3
+Berapa jumlah SKS untuk Praktikum Kecerdasan Buatan?,"Jumlah SKS untuk Praktikum Kecerdasan Buatan adalah 3 SKS, yang terdiri dari 1 SKS untuk teori dan 2 SKS untuk praktik.","Jumlah SKS untuk Praktikum Kecerdasan Buatan adalah 3 SKS, dengan rincian 1 SKS untuk teori dan 2 SKS untuk praktik.",5,5,5
+Tolong berikan deskripsi singkat mengenai mata kuliah Kreativitas Mahasiswa 1.,"Mata kuliah Kreativitas Mahasiswa 1 mengajarkan mahasiswa untuk mengidentifikasi dan memformulasi permasalahan di lingkungan sekitar, membangun rasa tanggung jawab terhadap pekerjaan, menjaga etika profesi, menerapkan prinsip K3L, serta meningkatkan kemampuan bekerjasama dalam tim dan mengembangkan kemampuan untuk belajar sepanjang hayat.",Deskripsi singkat mata kuliah Kreativitas Mahasiswa 1: Deskripsi Singkat MK: Pada mata kuliah ini mahasiswa belajar untuk mengindentifikasi dan memformulasi permasalahan yang ada di lingkungan sekitar serta membangun rasa tanggung jawab akan pekerjaan yang dibebankan kepadanya dengan tetap menjaga etika profesi dan menerapkan prinsip K3L serta belajar untuk meningkatkan kemampuan bekerjasama di dalam tim dan mengembangkan kemampuan untuk belajar sepanjang hayat.,5,5,5
+Apakah dosen pengembang Kecerdasan Buatan dan Praktikum Kecerdasan Buatan sama?,"Tidak, dosen pengampu untuk Praktikum Kecerdasan Buatan adalah Tita Karlita, Entin Martiana, dan Nur Rosyid Mubtada’i. Informasi tentang dosen pengembang Kecerdasan Buatan tidak tersedia dalam konteks yang diberikan.","Ya, dosen pengembang untuk Kecerdasan Buatan dan Praktikum Kecerdasan Buatan adalah Tita Karlita.",5,5,1
+Berapa bobot SKS dan di semester berapa mata kuliah Pengujian dan Penjaminan Kualitas Perangkat Lunak diajarkan?,Mata kuliah Pengujian dan Penjaminan Kualitas Perangkat Lunak memiliki bobot SKS sebesar 2 dan diajarkan pada semester 5.,Berikut adalah detail informasi mata kuliah Pengujian dan Penjaminan Kualitas Perangkat Lunak: Informasi Mata Kuliah: nama_mk: Pengujian dan Penjaminan Kualitas Perangkat Lunak kode_mk: SD040401 rumpun_mk: Rumpun Keilmuan Inti bobot_t: T = 2 bobot_p: P = 0 semester: 5 tgl_penyusunan: 8 Desember 2022,5,5,5
+Apa saja materi atau bahan kajian yang dibahas dalam mata kuliah Technopreneur Sains Data?,"Materi atau bahan kajian dalam mata kuliah Technopreneur Sains Data meliputi:
+
+1. Konsep dasar technopreneur dan sikap pribadi wirausaha
+2. Membangun ide usaha melalui Business Mapping technopreneur Sains Data
+3. Pengembangan Kreativitas dan inovasi melalui Design Thinking
+4. Melakukan analisa potensi usaha bidang Sains Data dengan analisa SWOT
+5. Mengembangkan peluang usaha Sains Data menggunakan Business Model Canvas (BMC)
+6. Strategi pemasaran technopreneur bidang Sains Data
+7. Strategi Manajemen Operasional technopreneur bidang Sains Data
+8. Strategi Manajemen Keuangan pada bisnis bidang Sains Data
+9. Pembuatan Proposal Business Plan dan proposal pengembangan Startup
+10. Strategi mencari Funding/Investor Capital untuk modal usaha
+11. Strategi dan simulasi Pitching dan Business Matching.",Bahan kajian atau materi yang dipelajari pada Technopreneur Sains Data meliputi: Bahan Kajian: Materi Pembelajaran: Konsep dasar technopreneur dan sikap pribadi wirausaha Membangun ide usaha melalui Busines Maping technopreneur Sains Data Pengembangan Kreatifitas dan inovasi melalui Design Thinking Melakukan anlisa potensi usaha bidang Sains Data dengan analisa SWOT Mengembangkan peluang usaha Sains Data menggunakan Business Model Canvas(BMC) Strategi pemasaran technopreneur bidang Sains Sata Strategi Manajemen Operasional technopreneur bidang Sains Data Strategi Manajemen Keuangan pada bisnis bidang Sains Data Pembuatan Proposal Business Plan dan proposal pengembangan Startup. Strategi mencari Funding/ Investor Capital utk modal usaha Startegi dan simulasi Pitching dan Business Matching,5,5,5
+Pustaka atau literatur apa saja yang dipakai sebagai referensi pada Praktikum Infrastruktur dan Manajemen Big Data?,"Pustaka atau literatur yang dipakai sebagai referensi pada Praktikum Infrastruktur dan Manajemen Big Data adalah:
+
+1. Oracle Big Data Handbook: Plan and Implement an Enterprise Big Data Infrastructure; Tom Plunket, et al; McGraw-Hill; 2014.
+2. Hadoop The Definitive Guide; Tom White; O’Reilly Media, Inc; 2009.
+3. Big Data Principles and Paradigms; Rajkumar Buyya, et al; Morgan Kaufmann; 2016.
+4. Data Lake for Enterprises; Tomcy John, Pankaj Misra; O’Reilly Media, Inc.
+5. Apache Hadoop™ YARN: Moving beyond MapReduce and Batch Processing with Apache Hadoop™ 2.
+6. Kafka: The Definitive Guide.
+7. Hadoop with Python; Zachary Radtka & Donald Miner; O’Reilly Media, Inc; 2016.","Pustaka atau literatur yang dipakai sebagai referensi pada Praktikum Infrastruktur dan Manajemen Big Data adalah:
+
+1. Oracle Big Data Handbook: Plan and Implement an Enterprise Big Data Infrastructure; Tom Plunket, et al; McGraw-Hill; 2014.
+2. Hadoop The Definitive Guide; Tom White; O�Reilly Media, Inc; 2009.
+3. Big Data Principles and Paradigms; Rajkumar Buyya, et al; Morgan Kaufmann; 2016.
+4. Data Lake for Enterprises; Tomcy John, Pankaj Misra; O�Reilly Media, Inc.
+5. Apache Hadoop� YARN: Moving beyond MapReduce and Batch Processing with Apache Hadoop� 2.
+6. Kafka: The Definitive Guide.",5,5,5
+Apa kemampuan akhir tiap tahapan belajar (Sub-CPMK) yang diharapkan dari Teori Analisa Statistika Terapan?,"Kemampuan akhir tiap tahapan belajar (Sub-CPMK) yang diharapkan dari Teori Analisa Statistika Terapan adalah sebagai berikut:
+
+1. **SubCPMK1**: Mampu menginventarisasi analisis yang dapat dilakukan pada sekumpulan data dengan argumen yang tepat (Minggu 1).
+2. **SubCPMK2**: Mampu menganalisis outlier (pencilan) data multivariat berbasis studi kasus riil dengan tepat (Minggu 2-3).
+3. **SubCPMK3**: Mampu menerapkan metode sampling untuk mengevaluasi estimasi parameter yang unbiased dengan variansi minimum (Minggu 4).
+4. **SubCPMK6**: Mampu menganalisis data pemerintahan menggunakan metode pengelompokan dan peramalan dengan model dan visualisasi yang tepat (Minggu 8-9).
+5. **SubCPMK7**: Mampu menganalisis persepsi dan preferensi data survey pasar menggunakan analisis data deskriptif, analisis faktor, dan penskalaan multidimensi dengan tepat (Minggu 10-11).
+6. **SubCPMK8**: Mampu mengevaluasi model persamaan terstruktur (Structural Equation Model) berbasis studi kasus dengan analisis yang tepat (Minggu 12-13).
+7. **SubCPMK9**: Mampu menyusun laporan ilmiah berbasis studi kasus dengan metodologi dan analisis yang tepat (Minggu 15-16).",Kemampuan akhir (Sub-CPMK) yang diharapkan dari Teori Analisa Statistika Terapan di antaranya: Sub-CPMK: Minggu Ke- | Penilaian | Bentuk Pembelajaran; Metode Pembelajaran; Penugasan Mahasiswa; [Estimasi Waktu] | Materi Pembelajaran [Pustaka] | Bobot (%),5,5,3
+Apa kode mata kuliah Teknologi Web Service?,Kode mata kuliah Teknologi Web Service adalah SD044103.,Kode mata kuliah Teknologi Web Service adalah SD044103.,5,5,5
+Sebutkan dosen pengembang untuk mata kuliah Praktikum Pemrograman 3.,"Dosen pengembang untuk mata kuliah Praktikum Pemrograman 3 adalah Isbat Uzzin Nadhori, S.Kom., M.T. dan Tri Hadiah Muliawati.",Dosen pengembang untuk mata kuliah Praktikum Pemrograman 3 adalah Tri Hadiah Muliawati.,5,5,2
+Berapa bobot SKS dan di semester berapa mata kuliah PEMROGRAMAN 3 diajarkan?,"Informasi mengenai bobot SKS untuk mata kuliah PEMROGRAMAN 3 tidak tersedia di dokumen. Namun, mata kuliah ini diajarkan di semester 1.",Berikut adalah detail informasi mata kuliah PEMROGRAMAN 3: Informasi Mata Kuliah: nama_mk: PEMROGRAMAN 3 kode_mk: SD043104 rumpun_mk: DATA ENGINEER bobot_t: T = bobot_p: P = semester: 1 tgl_penyusunan: 06 Desember 2022,4,5,1
+Apa kemampuan akhir tiap tahapan belajar (Sub-CPMK) yang diharapkan dari Pengujian dan Penjaminan Kualitas Perangkat Lunak?,"Kemampuan akhir tiap tahapan belajar (Sub-CPMK) yang diharapkan dari Pengujian dan Penjaminan Kualitas Perangkat Lunak adalah:
+
+1. Mahasiswa mampu menguraikan konsep pengujian, pengendalian kualitas, dan penjaminan kualitas serta prinsip pengujian perangkat lunak (Minggu ke-8).
+2. Mahasiswa mampu mengimplementasikan jenis pengujian otomatis, transparansi kode, change-related, dan pengujian berdasarkan keterlibatan pengguna (Minggu ke-13).
+3. Review penggunaan teknik pengujian pada produk perangkat lunak yang dibangun (Minggu ke-15 dan ke-16).","Kemampuan akhir (Sub-CPMK) yang diharapkan dari Pengujian dan Penjaminan Kualitas Perangkat Lunak di antaranya: Sub-CPMK: [4] | M. George, Lean Six Sigma for Service: How to Use Lean Speed and Six Sigma Quality to Improve Services and Transactions, McGraw-Hill, 2003.",5,5,
+Apa saja materi atau bahan kajian yang dibahas dalam mata kuliah Teknologi dan Tool Big Data?,"Materi atau bahan kajian yang dibahas dalam mata kuliah Teknologi dan Tool Big Data meliputi:
+
+1. Pengantar Arsitektur Big Data
+2. Ekosistem Hadoop
+3. Spark dan Komputasi In-Memory
+4. Basis Data NoSQL
+5. Alat Pengumpulan dan Integrasi Data
+6. Alat Analisis dan Visualisasi Data Big Data
+7. Komputasi Awan untuk Big Data
+8. Manajemen dan Keamanan Big Data",Bahan kajian atau materi yang dipelajari pada Teknologi dan Tool Big Data meliputi: Bahan Kajian: Materi Pembelajaran: Pengantar Arsitektur Big Data Ekosistem Hadoop Spark dan Komputasi In-Memory Basis Data NoSQ Alat Pengumpulan dan Integrasi Data Alat Analisis dan Visualisasi Data Big Data Komputasi Awan untuk Big Data Manajemen dan Keamanan Big Data,5,5,5
+Mata kuliah apa yang dijadwalkan hari Jumat?,Saya tidak menemukan informasi tentang jadwal hari Jumat untuk mata kuliah di dokumen.,"Mata kuliah yang dijadwalkan pada hari Jumat jam ke-1 adalah ""Pemrosesan Teks"".",5,4,1
+Apa kode mata kuliah Praktikum Basis Data?,Kode mata kuliah Praktikum Basis Data adalah SD041108.,Kode mata kuliah Praktikum Basis Data adalah VDS2141302.,5,5,1
+Berapa bobot SKS dan di semester berapa mata kuliah Text Mining diajarkan?,Mata kuliah Text Mining memiliki bobot SKS 2. Mata kuliah ini diajarkan di semester 3.,Berikut adalah detail informasi mata kuliah Text Mining: Informasi Mata Kuliah: nama_mk: Text Mining kode_mk: SD043108 rumpun_mk: T = 2 bobot_t: P = 1 bobot_p: 2,5,5,5
+Jelaskan ringkasan dari CPL-1 terkait sikap.,"CPL-1 terkait sikap menekankan pentingnya menunjukkan ketakwaan kepada Tuhan Yang Maha Esa, menjunjung tinggi nilai kemanusiaan, berjiwa Pancasila, taat hukum, disiplin, serta memiliki kesadaran akan kepentingan bangsa dan negara. Selain itu, juga ditekankan sikap untuk bekerjasama, peduli lingkungan dan sosial, menghargai kemajemukan, menginternalisasi norma dan etika, serta semangat kemandirian dan kewirausahaan. Semua ini diharapkan dapat diwujudkan sebagai bentuk tanggung jawab dan rasa bangga terhadap tanah air.","CPL terkait sikap mencakup kemampuan untuk menunjukkan ketakwaan kepada Tuhan, menjunjung tinggi nilai kemanusiaan, taat hukum, disiplin, bekerja sama, peduli terhadap lingkungan dan sosial, menghargai kemajemukan, serta menginternalisasi norma dan etika. Selain itu, sikap ini juga mencakup semangat kemandirian dan kewirausahaan, serta berkontribusi dengan penuh tanggung jawab di bidang keahlian sebagai wujud rasa bangga dan cinta tanah air berdasarkan Pancasila.",5,5,4
+Sebutkan salah satu mata kuliah pilihan di SDT.,Salah satu mata kuliah pilihan di Sains Data Terapan adalah Cloud Computing (kode mk: SD040402).,"Salah satu mata kuliah pilihan di Sains Data Terapan adalah ""Kepemimpinan"".",5,5,1
+Apa saja materi atau bahan kajian yang dibahas dalam mata kuliah Praktikum Kecerdasan Buatan?,"Materi atau bahan kajian dalam mata kuliah Praktikum Kecerdasan Buatan meliputi:
+
+1. Pengantar Kecerdasan Buatan
+2. Contoh Aplikasi Kecerdasan Buatan
+3. Definisi Representasi Pengetahuan
+4. Representasi Pengetahuan yang baik
+5. Macam-macam Representasi Pengetahuan
+6. Representasi Pengetahuan Logika
+7. Penerapan dalam bahasa Prolog
+8. Query dalam Representasi Pengetahuan
+9. Pengantar Reasoning Semantic Network Frame
+10. Metode Reasoning Semantic Network Frame
+11. Definisi Logika Fuzzy
+12. Metode Mamdani
+13. Metode Tsukamoto
+14. Metode Sugeno
+15. Contoh Logika Fuzzy","Bahan kajian atau materi yang dipelajari pada Praktikum Kecerdasan Buatan meliputi: Bahan Kajian: Materi Pembelajaran: Pengantar AI dan representasi pengetahuan (1) Reasoning Semantic Network Frame (1) Searching: BFS, DFS, Minimax, Heuristic (1) Sistem Pakar (1) Logika Fuzzy (2) Algoritma Genetika (2) Pengenalan NLP: Komputasi Bahasa (1) Single-Layer Perceptron (Forward and Backpropagation) Loss Function & Gradient Descent Multi-Layer Forward Propagation",5,4,3
+Deskripsikan tujuan dari mata kuliah Etika Profesi dan Komunikasi.,"Tujuan dari mata kuliah Etika Profesi dan Komunikasi adalah untuk memberikan dan meningkatkan pemahaman mahasiswa dalam bersikap profesional dalam bekerja, memahami aspek sosial, kewajiban etis dan profesional, serta pengetahuan soft skills seperti Principle of Integrity, Abundance Mindset, Principle of Process, Growth Mindset, dan Infinite Mindset untuk pengembangan diri.","Tujuan dari mata kuliah Etika Profesi dan Komunikasi adalah agar mahasiswa mampu memahami karir di bidang data, memahami etika dan profesi di bidang data, serta berkomunikasi secara profesional.",4,5,3
+Mata kuliah Eksplorasi dan Visualisasi Data muncul di folder mana saja dalam arsip?,Saya tidak menemukan informasinya di dokumen.,Mata kuliah Eksplorasi dan Visualisasi Data muncul di folder SEMESTER 3,5,4,1
+Siapa dosen pengampu mata kuliah Praktikum Basis Data?,"Dosen pengampu mata kuliah Praktikum Basis Data adalah Edi Satriyanto, S.Si, M.Si.","Dosen pengampu mata kuliah Praktikum Basis Data adalah Edi Satriyanto, S.Si,M.Si",5,5,5
+Siapa dosen pengembang RPS mata kuliah Praktikum Pemrograman 2?,"Dosen pengembang RPS mata kuliah Praktikum Pemrograman 2 adalah Tri Hadiah Muliawati, M.Kom.","Dosen pengembang RPS mata kuliah Pemrograman 2 adalah Tri Hadiah Muliawati, M.Kom.",5,5,5
+Berapa bobot SKS dan di semester berapa mata kuliah Praktikum Teknologi Web Service diajarkan?,Mata kuliah Praktikum Teknologi Web Service memiliki bobot SKS 3 dan diajarkan di semester 4.,Berikut adalah detail informasi mata kuliah Praktikum Teknologi Web Service: Informasi Mata Kuliah: nama_mk: Praktikum Teknologi Web Service kode_mk: SD044104 rumpun_mk: Keilmuan Pengembangan bobot_t: T = 0 bobot_p: P = 3 semester: 4 tgl_penyusunan: 01 Oktober 2022,5,5,5
+Apakah RPS mata kuliah Text Mining konsisten menyatakan semester pengambilannya?,Saya tidak menemukan informasi tentang semester pengambilan mata kuliah Text Mining dalam dokumen yang diberikan.,"RPS mata kuliah Text Mining menyatakan semester pengambilannya konsisten, yaitu pada semester 3.",5,4,1
+Apa saja materi atau bahan kajian yang dibahas dalam mata kuliah MBKM (sesuai aktivitas yang diambil)?,"Materi atau bahan kajian yang dibahas dalam mata kuliah MBKM (sesuai aktivitas yang diambil) meliputi:
+1. Materi keteknikan sesuai bidang ilmunya
+2. Etika profesi
+3. K3L (Keselamatan, Kesehatan Kerja, dan Lingkungan)","Bahan kajian atau materi yang dipelajari pada MBKM (sesuai aktivitas yang diambil) meliputi: Bahan Kajian: Materi Pembelajaran: Kompetensi keteknikan terutama yang terkait dengan keilmuannya Softskill: tanggung jawab, kemampuan bekerja mandiri, kemampuan bekerjasama Etika profesi K3L Softskill: semangat dan kemauan belajar sepanjang hayat",5,5,3
+Berapa total SKS untuk MK Matematika 1?,Total SKS untuk MK Matematika 1 adalah 2 SKS.,Total SKS untuk MK Matematika 1 adalah 2 SKS.,5,5,5
+Sebutkan salah satu CPMK mata kuliah Statistika Dasar.,Salah satu CPMK mata kuliah Statistika Dasar adalah: Mampu menjelaskan dan menerapkan tentang statistik deskriptif dan inferensia.,"Salah satu CPMK mata kuliah Statistika Dasar adalah ""Mampu menerapkan statistik deskriptif dan inferensia, dasar-dasar probabilitas, teknis sampling dalam analisis data eksploratif dengan tepat.""",5,5,4
+Apa deskripsi untuk MK Analisa Bisnis Sains Data?,"Mata kuliah Analisa Bisnis Sains Data fokus pada penerapan prinsip-prinsip ilmu data, alat dan teknik statistik serta analitis dalam industri dan bisnis untuk pengambilan keputusan bisnis dan memberikan nilai tambah bagi organisasi. Mahasiswa belajar penerapan data sains untuk solusi analisa marketing, digital marketing, analisa supply chain, logistik, analisa finansial, asuransi, investasi saham dan cryptocurrency, predictive modeling, serta digital solutions.","Deskripsi untuk MK Analisa Bisnis Sains Data adalah mampu menerapkan statistik deskriptif dan inferensia, dasar-dasar probabilitas, teknis sampling dalam analisis data eksploratif dengan tepat. Selain itu, mahasiswa juga diharapkan mampu membuat model dalam bisnis sains data meliputi marketing, logistik dan supply chain, finansial, asuransi, investasi saham dan cryptocurrency, pemodelan prediktif dan solusi digital.",5,5,3
+Apa kemampuan akhir tiap tahapan belajar (Sub-CPMK) yang diharapkan dari Prak. Pemrograman 1?,"Kemampuan akhir tiap tahapan belajar (Sub-CPMK) yang diharapkan dari Praktikum Pemrograman 1 adalah sebagai berikut:
+
+- Minggu ke-7: Midtest
+- Minggu ke-14: Posttest",Kemampuan akhir (Sub-CPMK) yang diharapkan dari Prak. Pemrograman 1 di antaranya: Sub-CPMK: 16 | Topik Pengembangan,2,3,1
+Apa deskripsi singkat mata kuliah Statistika Dasar?,"Mata Kuliah Statistika Dasar merupakan mata kuliah fundamental yang harus diajarkan kepada data scientist. Dengan memahami statistika dasar, mahasiswa dapat menerapkan statistika dalam penyajian dan pengorganisasian data, mengaplikasikan konsep dasar statistika untuk pengolahan data hasil penelitian, memahami pendugaan parameter, melakukan pengujian hipotesis serta memberikan interpretasi maupun kesimpulan dari hasil analisis data.","Mata kuliah Statistika Dasar bertujuan untuk membekali mahasiswa dengan kemampuan menerapkan statistik deskriptif dan inferensia, dasar-dasar probabilitas, serta teknis sampling dalam analisis data eksploratif dengan tepat.",4,5,3
+Berapa bobot SKS dan di semester berapa mata kuliah Kecerdasan Buatan diajarkan?,Mata kuliah Kecerdasan Buatan memiliki bobot SKS 2 dan diajarkan di semester 2.,Berikut adalah detail informasi mata kuliah Kecerdasan Buatan: Informasi Mata Kuliah: nama_mk: Kecerdasan Buatan kode_mk: SD042105 rumpun_mk: T = 2 bobot_t: P = 1 bobot_p: 2,5,5,2
+Apa indikator Capaian Pembelajaran Mata Kuliah (CPMK) dari kelas Praktikum Eksplorasi dan Visualisasi Data?,"Indikator Capaian Pembelajaran Mata Kuliah (CPMK) dari kelas Praktikum Eksplorasi dan Visualisasi Data adalah sebagai berikut:
+
+1. Mampu mengaplikasikan dasar eksplorasi dan visualisasi data dengan tools analisis data.
+2. Mampu menentukan visualisasi data yang tepat sesuai dengan tipe data yang digunakan.
+3. Mampu membuat dashboard visualisasi data menggunakan berbagai tools.
+4. Mampu mendesain visualisasi yang inovatif menggunakan tools yang dipilih.",Salah satu CPMK mata kuliah Praktikum Eksplorasi dan Visualisasi Data adalah: CPMK4: Mampu mendesain visualisasi yang inovatif menggunakan tools yang dipilih,5,5,3
+Apa saja materi atau bahan kajian yang dibahas dalam mata kuliah Eksplorasi dan Visualisasi Data?,"Materi atau bahan kajian yang dibahas dalam mata kuliah Eksplorasi dan Visualisasi Data meliputi:
+
+1. Data Preprocessing
+2. Data Exploration
+3. Data Analysis
+4. Visualization Techniques
+5. Dashboard and Reporting",Bahan kajian atau materi yang dipelajari pada Eksplorasi dan Visualisasi Data meliputi: Bahan Kajian: Materi Pembelajaran: Data Preprocessing Data Exploration Data Analysis Visualization Techniques Dashboard and Reporting,5,5,5
+Apa kode mata kuliah Proposal Proyek Akhir dan Proyek Akhir-1? Apakah sama?,"Kode mata kuliah Proposal Proyek Akhir adalah SD046301, sedangkan kode mata kuliah Proyek Akhir - 1 adalah SD046302. Keduanya tidak sama.","Kode mata kuliah Proposal Proyek Akhir adalah SD046301, sedangkan kode mata kuliah Proyek Akhir - 1 adalah SD046302. Keduanya tidak sama.",5,5,5

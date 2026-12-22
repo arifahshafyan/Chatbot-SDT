@@ -1,0 +1,51 @@
+question,relevant_files,expected_answer
+Berapa bobot SKS mata kuliah Praktikum Basis Data?,SEMESTER 1/RPS/SD041108_RPS Praktikum Basis Data.docx,T=0 P=1
+Siapa dosen pengampu mata kuliah Praktikum Basis Data?,SEMESTER 1/RPS/SD041108_RPS Praktikum Basis Data.docx,Edi Satriyanto, S.Si., M.Si.
+Apa kode mata kuliah Praktikum Basis Data?,SEMESTER 1/RPS/SD041108_RPS Praktikum Basis Data.docx,SD041108
+Berapa bobot SKS mata kuliah Statistika Dasar?,SEMESTER 1/RPS/RPS Statistika Dasar_CPL Baru.docx,T=2 P=0
+Termasuk rumpun/kelompok MK apa Aljabar Linier?,SEMESTER 1/RPS/SD041101_RPS Aljabar Linier 2022.docx,MK Wajib / MK Keilmuan Prodi
+Siapa dosen pengembang RPS mata kuliah Pemrograman 2?,SEMESTER 2/RPS/SD042103_Pemrograman 2.docx,Tri Hadiah Muliawati, M.Kom.
+Apa kode mata kuliah Data Mining di Semester 4?,SEMESTER 4/RPS/SD044101 RPS DataMining SDT.docx,SD044101
+Apa kode mata kuliah Teknologi Web Service?,SEMESTER 4/RPS/SD044103 Teknologi Web Service.docx,SD044103
+Apa kode mata kuliah Data Warehouse?,SEMESTER 4/RPS/SD044109 RPD Data Warehouse SDT.docx,SD044109
+Siapa dosen pengampu mata kuliah Ekonometrika Terapan?,SEMESTER 5/RPS/SD045105_RPS Teori Ekonometrika Terapan 2022.docx,Ronny Susetyoko
+Berapa bobot SKS mata kuliah Workshop Analitika Data Terapan?,SEMESTER 5/RPS/SD045103_Workshop Analitika Data Terapan 2022.docx,T=1 P=1
+Sebutkan salah satu CPMK mata kuliah Basis Data.,SEMESTER 1/RPS/SD041107_RPS Teori Basis Data - Rev 2.docx,Mahasiswa mampu menjelaskan tentang basis data dan penggunaan basis data (CPMK1)
+Ada berapa CPMK pada mata kuliah Basis Data?,SEMESTER 1/RPS/SD041107_RPS Teori Basis Data - Rev 2.docx,5 CPMK
+Apa deskripsi singkat mata kuliah Statistika Dasar?,SEMESTER 1/RPS/RPS Statistika Dasar_CPL Baru.docx,Statistika dasar merupakan mata kuliah fundamental yang harus diajarkan kepada data scientist.
+Sebutkan salah satu CPMK mata kuliah Statistika Dasar.,SEMESTER 1/RPS/RPS Statistika Dasar_CPL Baru.docx,Mampu menjelaskan dan menerapkan tentang statistik deskriptif dan inferensia (CPMK-1)
+Sebutkan salah satu pustaka yang digunakan pada mata kuliah Kecerdasan Buatan.,SEMESTER 2/RPS/SD042105_Kecerdasan Buatan.docx,Dr. Elaine Rich, Artificial Intelligence, Tata McGraw Hill Education Private Limited (2010)
+Sebutkan salah satu pustaka pada mata kuliah Pemrograman 2.,SEMESTER 2/RPS/SD042103_Pemrograman 2.docx,Eric Matthes, Python Crash Course, 2nd Edition, 2019, No Starch Press
+Apa saja pedoman yang menjadi pustaka pada RPS Proyek Akhir 1?,PROYEK AKHIR/RPS PA1-d4.docx,Pedoman K3, Pedoman Etika Profesionalisme, Pedoman Proyek Akhir, Pedoman Capstone Project, Pedoman Penulisan Buku Proyek Akhir.
+Sebutkan salah satu pustaka pada mata kuliah Teknik Presentasi.,SEMESTER 5/RPS/SD045106_Teknik Presentasi.docx,Cole Nussbaumer Knaflic, Storytelling with Data: A Data Visualization Guide for Business Professionals, Wiley, 2015
+Mata kuliah apa saja yang termasuk kelompok Proyek Akhir?,Data Dukung RPS/Kerangka Kurikulum SDT v2022.xlsx,Proposal Proyek Akhir, Proyek Akhir - 1, dan Proyek Akhir - 2
+Berapa bobot SKS Proyek Akhir - 2?,PROYEK AKHIR/RPS PA2-d4.docx,T=0 P=8
+Apa kode mata kuliah Proposal Proyek Akhir dan Proyek Akhir-1? Apakah sama?,PROYEK AKHIR/RPS Proposal PA-d4.docx,  PROYEK AKHIR/RPS PA1-d4.docx,Tidak sama. Proposal Proyek Akhir berkode SD046301, sedangkan Proyek Akhir-1 berkode SD046302
+Mata kuliah Kreativitas Mahasiswa pada kelompok MBKM ada berapa varian dan berapa SKS masing-masing?,MATA KULIAH MBKM/RPS/RPS _Kreativitas Mahasiswa 1_1 sks.docx, 4 varian (Kreativitas Mahasiswa 1-4), masing-masing 1 SKS praktik (T=0 P=1).
+Berapa SKS MBKM versi 10 sks dan versi 20 sks, dan diambil di semester berapa?,MATA KULIAH MBKM/RPS/RPS _MBKM_10 sks.docx
+Apa kode mata kuliah Riset Independen pada kelompok MBKM?,MATA KULIAH MBKM/RPS/RPS _Riset Independen 1-4_2 sks.docx,PI04000x (x=1-4), 2 SKS, semester 5/6/7/8.
+Ada anomali apa pada file RPS Infrastruktur dan Manajemen Big Data dan Praktikumnya di Semester 4?,SEMESTER 4/RPS/SD044107 Infrastruktur dan Manajemen Big Data[RPS 20220708].docx, Tidak ada anomali kode: dokumen teori mencantumkan kode SD044107 dan dokumen praktikum mencantumkan kode SD044108 di dalam isinya sendiri, konsisten dengan nama filenya masing-masing.
+Mata kuliah Eksplorasi dan Visualisasi Data muncul di folder mana saja dalam arsip?,SEMESTER 3/RPS/SD043110_RPS Teori Eksplorasi dan Visualisasi Data v3.docx,  Hanya muncul di folder SEMESTER 3/RPS/ (teori kode SD043110 dan praktikum kode SD043111)
+Apakah RPS mata kuliah Text Mining konsisten menyatakan semester pengambilannya?,SEMESTER 3/RPS/SD043108_Text Mining.docx,Tidak konsisten karena dokumen berada pada folder Semester 3 tetapi di dalam RPS tertulis Semester 2.
+Apa nama file yang berisi Kerangka Kurikulum SDT?,Data Dukung RPS/Kerangka Kurikulum SDT v2022.xlsx,Kerangka Kurikulum SDT v2022.xlsx
+Sebutkan salah satu sheet yang ada di file Kerangka Kurikulum SDT v2022.xlsx.,Data Dukung RPS/Kerangka Kurikulum SDT v2022.xlsx,MK CPL-MK (sheet lain: CPL, Contoh)
+Siapa dosen pembuat RPS mata kuliah Aljabar Linier menurut file Pengumpulan RPS.xlsx?,Data Dukung RPS/Pengumpulan RPS.xlsx,Irma Wulandari
+Menurut Pengumpulan RPS.xlsx siapa pembuat RPS Statistika Dasar dan Praktikum Statistika Dasar?,Data Dukung RPS/Pengumpulan RPS.xlsx,Fitrah Maharani Humaira dan Ronny Susetyoko
+Apa status pengumpulan RPS untuk mata kuliah Semester 1 pada file Pengumpulan RPS.xlsx?,Data Dukung RPS/Pengumpulan RPS.xlsx,Semua berstatus Done.
+Menurut file CPL-Data Analyst D4 SDT.xlsx apa deskripsi profil lulusan Data Analyst?,TRACK DATA ANALYST/CPL-Data Analyst D4 SDT.xlsx,Data Analyst mengumpulkan data dari berbagai sumber, mengatur data untuk memahami pola dan hubungan data, mengubah data menjadi bentuk yang efektif untuk dianalisis dan diinterpretasikan, serta memvisualisasikan hasil analisis untuk mengungkap pengetahuan dan pola tersembunyi yang menjadi nilai tambah bagi industri
+Apa deskripsi profil lulusan Data Scientist menurut file CPL-Data Analyst D4 SDT.xlsx?,TRACK DATA ANALYST/CPL-Data Analyst D4 SDT.xlsx,Data Scientist mampu menganalisis dan menginterpretasikan data dalam jumlah sangat besar, baik terstruktur maupun tidak terstruktur, untuk mendeskripsikan data, memetakan similaritas data, mengembangkan hipotesis dan model, serta menghasilkan solusi kecerdasan bisnis.
+Sebutkan salah satu mata kuliah yang dijadwalkan hari Kamis pada file Jadwal Kuliah SDT Genap 2020-2021.,SEMESTER 2/JADWAL KULIAH SDT GENAP 2020-2021.xlsx,Pemodelan Statistik dan Probabilitas, diampu Ronny Susetyoko di ruang M-23.
+Mata kuliah apa yang dijadwalkan hari Jumat pada Jadwal Kuliah SDT Genap 2020-2021 jam ke-1?,SEMESTER 2/JADWAL KULIAH SDT GENAP 2020-2021.xlsx,Matematika 2, diampu Irma Wulandari di ruang M-07.
+Apa kode mata kuliah Matematika 1?,SEMESTER 1/RPS/RPS_Matematika1_2022_CPL Baru.docx,WI040001
+Siapa dosen pengembang RPS mata kuliah Pemrograman 1?,SEMESTER 1/RPS/SD041104_Pemrograman 1 - rev 02082025.docx,Tri Hadiah Muliawati, M.Kom. dan Dian Septiani Santoso M.Kom.
+Termasuk rumpun apa mata kuliah Logika dan Algoritma?,SEMESTER 1/RPS/SD041106_Logika dan Algoritma.docx,Pemrograman
+Termasuk rumpun apa mata kuliah Manajemen Data?,SEMESTER 2/RPS/SD042109_Manajemen Data.docx,Data Engineer
+Berapa bobot SKS mata kuliah Pemrosesan Data?,SEMESTER 2/RPS/SD042107_RPS Pemrosesan Data.docx,T=2 P=0
+Berapa bobot SKS mata kuliah Mesin Pembelajaran?,SEMESTER 3/RPS/SD043106_Mesin Pembelajaran.docx,T=2 P=1
+Berapa bobot SKS mata kuliah Matematika 3?,SEMESTER 3/RPS/SD043101_Matematika 3.docx,T=2 P=0
+Berapa bobot SKS teori mata kuliah Machine Learning Ops (MLOps)?,SEMESTER 4/RPS/SD044105 Machine Learning Ops (MLOps).docx,T=2
+Berapa bobot SKS mata kuliah Neuro Computing?,SEMESTER 5/RPS/SD045101_Neuro Computing.docx,T=2 P=0
+Berapa bobot SKS teori mata kuliah Technopreneur Sains Data?,SEMESTER 5/RPS/SD045107_RPS Technopreneurship Sains Data 2022.docx,T=2
+Berapa bobot SKS mata kuliah Analisa Bisnis Sains Data?,MATA KULIAH PILIHAN/RPS/SD040410_Analisa Bisnis Sains Data.docx,T=2 P=0
+Di semester berapa mata kuliah Cloud Computing (Komputasi Awan) ditawarkan?,MATA KULIAH PILIHAN/RPS/SD040402_Komputasi Awan.docx,Semester 6
+Siapa saja dosen pengampu mata kuliah Kecerdasan Buatan?,SEMESTER 2/RPS/SD042105_Kecerdasan Buatan.docx,Tita Karlita, Entin Martiana, Nur Rosyid Mubtada'i

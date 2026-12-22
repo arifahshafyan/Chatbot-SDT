@@ -6,16 +6,15 @@ Juga menyediakan fungsi search() untuk retrieval saat serving.
 import uuid
 from typing import List
 from openai import OpenAI
-from qdrant_client import QdrantClient
-from qdrant_client.http import models as qmodels
+from supabase import create_client, Client
 
 from .config import (
     OPENAI_API_KEY, EMBEDDING_MODEL, EMBEDDING_DIM,
-    QDRANT_URL, QDRANT_API_KEY, COLLECTION_NAME, TOP_K,
+    SUPABASE_URL, SUPABASE_SERVICE_KEY, TOP_K,
 )
 
 client_openai = OpenAI(api_key=OPENAI_API_KEY)
-client_qdrant = QdrantClient(url=QDRANT_URL, api_key=QDRANT_API_KEY)
+supabase: Client = create_client(SUPABASE_URL, SUPABASE_SERVICE_KEY)
 
 
 def embed_texts(texts: List[str]) -> List[List[float]]:
@@ -28,24 +27,17 @@ def _with_context(chunk: dict) -> str:
     """Tambahkan info folder & nama file ke teks sebelum di-embed,
     supaya query seperti 'semester 5' atau nama mata kuliah lebih match
     dengan sumber yang benar-benar relevan."""
-    header = f"Dokumen: {chunk['source_folder']} / {chunk['source_file']}"
+    header = f"Dokumen: {chunk.get('source_folder', '')} / {chunk.get('source_file', '')}"
     return f"{header}\n\n{chunk['text']}"
 
 
 def ensure_collection():
-    existing = [c.name for c in client_qdrant.get_collections().collections]
-    if COLLECTION_NAME not in existing:
-        client_qdrant.create_collection(
-            collection_name=COLLECTION_NAME,
-            vectors_config=qmodels.VectorParams(size=EMBEDDING_DIM, distance=qmodels.Distance.COSINE),
-        )
-        print(f"Collection '{COLLECTION_NAME}' dibuat.")
-    else:
-        print(f"Collection '{COLLECTION_NAME}' sudah ada, akan menambah/menimpa data.")
+    # Table creation is handled manually in Supabase via SQL Editor
+    pass
 
 
 def upsert_chunks(chunks: List[dict], batch_size: int = 64):
-    """Embed lalu upload chunk ke Qdrant, per-batch biar hemat request API."""
+    """Embed lalu upload chunk ke Supabase, per-batch biar hemat request API."""
     ensure_collection()
 
     for i in range(0, len(chunks), batch_size):
@@ -53,51 +45,62 @@ def upsert_chunks(chunks: List[dict], batch_size: int = 64):
         texts_with_context = [_with_context(c) for c in batch]
         vectors = embed_texts(texts_with_context)
 
-        points = [
-            qmodels.PointStruct(
-                id=str(uuid.uuid4()),
-                vector=vec,
-                payload={
-                    "text": c["text"],
-                    "source_file": c["source_file"],
-                    "source_folder": c["source_folder"],
-                    "location": c["location"],
+        records = [
+            {
+                "id": str(uuid.uuid4()),
+                "content": c["text"],
+                "embedding": vec,
+                "metadata": {
+                    "source_file": c.get("source_file", ""),
+                    "source_folder": c.get("source_folder", ""),
+                    "location": c.get("chunk_type", c.get("location", "")),
+                    "semester": c.get("semester", ""),
                 },
-            )
+            }
             for c, vec in zip(batch, vectors)
         ]
-        client_qdrant.upsert(collection_name=COLLECTION_NAME, points=points)
-        print(f"  upsert batch {i // batch_size + 1}: {len(points)} chunk")
+        
+        # Upsert into supabase
+        data, count = supabase.table("documents").upsert(records).execute()
+        print(f"  upsert batch {i // batch_size + 1}: {len(records)} chunk")
 
 
-def search(query: str, top_k: int = TOP_K) -> List[dict]:
-    """Embed query, cari chunk paling relevan di Qdrant.
-    Ambil kandidat lebih banyak dulu, lalu batasi maksimal 2 chunk per file
-    supaya hasil akhir lebih beragam antar dokumen (tidak numpuk di 1 file)."""
+def search(query: str, fetch_k: int = 100) -> List[dict]:
+    """Embed query, cari chunk paling relevan di Supabase via RPC match_documents.
+    Mengembalikan banyak kandidat (oversampling) agar rag.py bisa melakukan
+    reranking dan pemotongan top_k."""
     query_vec = embed_texts([query])[0]
-    candidates = client_qdrant.query_points(
-        collection_name=COLLECTION_NAME,
-        query=query_vec,
-        limit=top_k * 4,  # ambil lebih banyak kandidat untuk difilter
-    ).points
-
+    
+    response = supabase.rpc(
+        "match_documents",
+        {
+            "query_embedding": query_vec,
+            "match_count": fetch_k,
+            "filter": {}
+        }
+    ).execute()
+    
+    candidates = response.data
     results = []
+    
+    # max_per_file bisa dilonggarkan karena kita butuh oversampling besar
     per_file_count = {}
-    max_per_file = 2
+    max_per_file = 15
 
     for r in candidates:
-        fname = r.payload["source_file"]
+        meta = r.get("metadata", {})
+        fname = meta.get("source_file", "")
         if per_file_count.get(fname, 0) >= max_per_file:
             continue
         per_file_count[fname] = per_file_count.get(fname, 0) + 1
+        
         results.append({
-            "text": r.payload["text"],
-            "source_file": r.payload["source_file"],
-            "source_folder": r.payload["source_folder"],
-            "location": r.payload["location"],
-            "score": r.score,
+            "text": r.get("content", ""),
+            "source_file": fname,
+            "source_folder": meta.get("source_folder", ""),
+            "location": meta.get("location", meta.get("chunk_type", "")),
+            "score": r.get("similarity", 0),
+            "metadata": meta, # Seluruh metadata diberikan agar bisa dibaca reranker
         })
-        if len(results) >= top_k:
-            break
 
     return results

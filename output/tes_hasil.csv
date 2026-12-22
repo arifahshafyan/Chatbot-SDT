@@ -1,0 +1,19 @@
+﻿no,sesi,pertanyaan,jawaban_benar,jawaban_bot,sumber,waktu_detik,verdict,alasan_penilaian
+1,dm,Apa rumusan Sub-CPMK nomor 1-8 mata kuliah Data Mining?,Sub-CPMK 1: menjelaskan konsep Data Mining (C2); 2: menerapkan pemrosesan awal data (C3); 3: menganalisis fitur klasifikasi (C4); 4: menganalisis kualitas klasifikasi (C4); 5: menganalisis kualitas klasifikasi (C4); 6: menganalisis kualitas regresi (C4); 7: menganalisis kualitas clustering (C4); 8: mendeteksi data pencilan/outlier (C4),"Berikut adalah rumusan Sub-CPMK nomor 1-8 mata kuliah Data Mining:
+
+1. Mahasiswa mampu menjelaskan konsep Data Mining dan aplikasinya (C2)
+2. Mahasiswa mampu menerapkan pemrosesan awal pada data (C3)
+3. Mahasiswa mampu menganalisis fitur yang berpengaruh pada hasil klasifikasi (C4)
+4. Mahasiswa mampu menganalisis kualitas hasil klasifikasi (C4)
+5. Mahasiswa mampu menganalisis kualitas hasil klasifikasi (C4)
+6. Mahasiswa mampu menganalisis kualitas hasil regresi (C4)
+7. Mahasiswa mampu menganalisis kualitas hasil clustering (C4)
+8. Mahasiswa mampu mendeteksi keberadaan data pencilan / outlier (C4)",RPS_DS26044101_Data Mining.docx; data\SEMESTER 5\SD045103_Workshop Analitika Data Terapan.docx; RPS_DS26044102_Praktikum Data Mining.docx; Struktur Kurikulum SDT 2026 Final .xlsx; RPS_DS26047406_Analitika Bisnis Sains Data.docx; RPS_DS26043107_Text Mining.docx; RPS_DS26043108_Praktikum Text Mining.docx,5.32,,
+2,dm,Siapa dosen pengembang RPS Data Mining?,Nur Rosyid M,Dosen pengembang RPS Data Mining adalah Nur Rosyid M.,RPS_DS26044101_Data Mining.docx; RPS_DS26044102_Praktikum Data Mining.docx,2.54,,
+3,dm,Materi apa yang tercantum paling akhir pada bagian Bahan Kajian?,Text Mining & Mesin Pencarian,"Materi yang tercantum paling akhir pada bagian Bahan Kajian adalah ""Text Mining & Mesin Pencarian.""",RPS_DS26044101_Data Mining.docx; RPS_DS26043107_Text Mining.docx; RPS_DS26044102_Praktikum Data Mining.docx; RPS_DS26043108_Praktikum Text Mining.docx; RPS_DS26048301_Proyek Akhir 2.docx,3.14,,
+4,dm,Materi apa saja yang dibahas pada minggu ke-1?,Pengantar Data Mining; Konsep Dasar Data Mining; contoh-contoh permasalahan data mining,"Materi yang dibahas pada minggu ke-1 mata kuliah Data Mining adalah:
+
+- Pengantar Data Mining
+- Konsep Dasar Data Mining
+- Contoh-contoh permasalahan data mining",RPS_DS26044101_Data Mining.docx; RPS_DS26043107_Text Mining.docx; RPS_DS26044102_Praktikum Data Mining.docx; RPS_DS26043108_Praktikum Text Mining.docx,4.36,,
+5,dm,Kapan tanggal terbit RPS Data Mining dan berapa nomor revisinya?,22 Agustus 2022; nomor revisi 0,Tanggal terbit RPS Data Mining adalah 22 Agustus 2022 dan nomor revisinya adalah 0.,Struktur Kurikulum SDT 2026 Final .xlsx; RPS_DS26044101_Data Mining.docx,1.61,,

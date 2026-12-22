@@ -1,0 +1,5 @@
+intent,faithfulness,context_precision,context_recall
+Administrasi & Identitas MK,0.72,0.57,0.7
+Capaian & Metode Evaluasi,0.703,0.478,0.362
+Deskripsi & Materi Pembelajaran,0.977,0.797,0.897
+Pertanyaan Umum,0.736,0.567,0.788
