@@ -454,7 +454,7 @@
         // Load files
         const fBody = document.querySelector('#files-table tbody');
         if (rawData.used_files.length === 0) {
-           fBody.innerHTML = '<tr><td colspan="2" style="text-align:center;color:var(--text-dim);">Belum ada data dokumen RAG.</td></tr>';
+           fBody.innerHTML = '<tr><td colspan="2" style="text-align:center;color:var(--text-dim);">Folder data kosong atau tidak ditemukan.</td></tr>';
         } else {
            fBody.innerHTML = rawData.used_files.map((f, i) => `<tr><td>${i+1}</td><td>${f}</td></tr>`).join('');
         }

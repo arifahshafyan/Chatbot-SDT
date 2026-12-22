@@ -182,54 +182,19 @@ def admin_stats(request: Request, db: Session = Depends(get_db)):
             "date": date_str
         })
             
-    # File data yang digunakan: ambil dari metadata tabel `documents` di Supabase
-    # (bukan dari folder lokal `data/`, karena folder `data/` tidak ikut ter-deploy
-    # ke Hugging Face Space — di-ignore oleh .gitignore).
+    # File data yang digunakan (Recursive walk)
+    import os
+    from src.config import DATA_DIR
     used_files = []
-    try:
-        from src.embed_store import supabase
-        seen = set()
-        page_size = 1000
-        start = 0
-        while True:
-            res = (
-                supabase.table("documents")
-                .select("metadata->>source_file,metadata->>source_folder")
-                .order("id")
-                .range(start, start + page_size - 1)
-                .execute()
-            )
-            rows = res.data or []
-            for row in rows:
-                fname = (row.get("source_file") or "").strip().replace("\\", "/")
-                folder = (row.get("source_folder") or "").strip().replace("\\", "/")
-                if not fname:
-                    continue
-                if folder and not fname.startswith(folder + "/"):
-                    seen.add(f"{folder}/{fname}")
-                else:
-                    seen.add(fname)
-            if len(rows) < page_size:
-                break
-            start += page_size
-        used_files = sorted(seen)
-    except Exception as e:
-        print(f"[WARN] Gagal mengambil daftar dokumen dari Supabase: {e}")
-
-    # Fallback: scan folder data lokal bila Supabase kosong/gagal
-    if not used_files:
-        import os
-        from src.config import DATA_DIR
-        if os.path.exists(DATA_DIR):
-            for root, dirs, files in os.walk(DATA_DIR):
-                for file in files:
-                    if file.lower() != 'desktop.ini' and not file.startswith('.'):
-                        rel_dir = os.path.relpath(root, DATA_DIR)
-                        if rel_dir == '.':
-                            used_files.append(file)
-                        else:
-                            used_files.append(f"{rel_dir}/{file}")
-        used_files = sorted(used_files)
+    if os.path.exists(DATA_DIR):
+        for root, dirs, files in os.walk(DATA_DIR):
+            for file in files:
+                if file.lower() != 'desktop.ini' and not file.startswith('.'):
+                    rel_dir = os.path.relpath(root, DATA_DIR)
+                    if rel_dir == '.':
+                        used_files.append(file)
+                    else:
+                        used_files.append(f"{rel_dir}/{file}")
         
     return {
         "total_users": total_users,
